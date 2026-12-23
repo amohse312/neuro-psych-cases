@@ -1335,7 +1335,7 @@ function resultHTML(){
 }
 
 /* ---------- الرسم ---------- */
-function render(){
+function render(toTop){
   var app = document.getElementById("app");
   if(st.finished){
     app.innerHTML = resultHTML();
@@ -1348,7 +1348,7 @@ function render(){
     bindQ();
   }
   updateHeader();
-  window.scrollTo(0,0);
+  if(toTop !== false) window.scrollTo(0,0);
 }
 
 function bindQ(){
@@ -1358,7 +1358,14 @@ function bindQ(){
       var i = parseInt(b.getAttribute("data-opt"), 10);
       var q = ALL[st.idx];
       st.ans[q.id] = i;
-      save(); render();
+      save(); render(false);
+      var v = document.querySelector(".verdict");
+      if(v){
+        var r = v.getBoundingClientRect();
+        if(r.bottom > window.innerHeight - 8){
+          v.scrollIntoView({behavior:"smooth", block:"center"});
+        }
+      }
     });
   });
   var p = document.getElementById("prev");
@@ -1408,7 +1415,7 @@ document.addEventListener("keydown", function(e){
   else if(/^[1-4]$/.test(e.key)){
     var q = ALL[st.idx];
     st.ans[q.id] = parseInt(e.key,10)-1;
-    save(); render();
+    save(); render(false);
   }
 });
 
