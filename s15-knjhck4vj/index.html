@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Neurology — أصعب ١٥ سؤال من الفورماتيف</title>
+<style>
+:root{
+  --bg:#eef3f2; --card:#ffffff; --ink:#16211f; --muted:#5d6f6c; --line:#dde6e3;
+  --accent:#1f6f66; --accent2:#2e8c80; --soft:#e9f3f1;
+  --ok:#1a7a52; --okbg:#e8f6ee; --okline:#8fd3b0;
+  --bad:#ad382c; --badbg:#fbecea; --badline:#e3a49d;
+  --amb:#87630f; --ambbg:#fbf3dd; --ambline:#e4cd93;
+  --sh:0 1px 2px rgba(22,33,31,.05), 0 10px 26px rgba(22,33,31,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0 0}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.1px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent2);display:inline-block}
+.spacer{flex:1}
+.chip{font-size:.82rem;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.chip.time{background:#f4f6f8;color:#4a5b63;border-color:#dde4e8}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.bar{height:6px;background:#e3eae8;border-radius:99px;overflow:hidden;margin:9px 0 10px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+
+.layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:16px;align-items:start;padding-top:16px}
+aside.side{position:sticky;top:96px}
+.sidebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.sidetitle{font-size:.8rem;font-weight:800;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sidescore{display:flex;align-items:baseline;gap:6px;justify-content:center;margin:2px 0 12px}
+.sidescore b{font-size:1.7rem;color:var(--accent);line-height:1;font-weight:800}
+.sidescore span{font-size:.82rem;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.map button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:7px 0;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:#4a5b63}
+.map button:hover{border-color:#bcd3ce}
+.map button.right{background:var(--okbg);border-color:var(--okline);color:var(--ok)}
+.map button.miss{background:var(--badbg);border-color:var(--badline);color:var(--bad)}
+.sidebtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+main{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.card+.card{margin-top:14px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;white-space:nowrap}
+.badge.gray{background:#f4f6f8;color:#5a6b70;border-color:#e1e7e9}
+.qtext{font-size:1.12rem;font-weight:650;line-height:1.6;margin:2px 0 16px;unicode-bidi:plaintext;text-align:left}
+.en{unicode-bidi:plaintext;text-align:left}
+.en-b{display:block;unicode-bidi:plaintext;text-align:left;font-weight:650}
+.ens{unicode-bidi:isolate}
+
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;background:#fbfdfc;border:1.6px solid var(--line);border-radius:15px;padding:13px 15px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;text-align:start;transition:border-color .15s,background .15s,transform .05s}
+.opt:active{transform:scale(.995)}
+.opt:hover{border-color:#bcd3ce;background:#f7fbfa}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-top:1px}
+.opt .txt{flex:1;unicode-bidi:plaintext;text-align:left;font-size:1.02rem;line-height:1.55}
+.opt.picked{border-color:var(--accent);background:#f2faf8}
+.opt.correct{border-color:var(--okline);background:var(--okbg)}
+.opt.correct .letter{background:#cdeedd;color:#136b45}
+.opt.wrong{border-color:var(--badline);background:var(--badbg)}
+.opt.wrong .letter{background:#f6d5d1;color:#8e2b21}
+.opt .mark{flex:0 0 auto;font-weight:800;font-size:1rem;margin-top:3px}
+
+.verdict{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-weight:800;font-size:1rem;flex-wrap:wrap}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--bad)}
+.verdict .pill{border-radius:999px;padding:3px 12px;font-size:.85rem;border:1px solid}
+.verdict.ok .pill{background:var(--okbg);border-color:var(--okline)}
+.verdict.no .pill{background:var(--badbg);border-color:var(--badline)}
+.block{border-radius:14px;padding:14px 16px;margin:12px 0;border:1px solid var(--line);background:#fafcfb}
+.block.why{border-right:4px solid var(--accent);background:var(--soft);border-color:#d6e8e4}
+.block h4{margin:0 0 8px;font-size:.86rem;letter-spacing:.2px;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 7px;border:1px solid}
+.tag.src{background:#fff;color:var(--accent);border-color:#bcd8d3}
+.tag.add{background:var(--ambbg);color:var(--amb);border-color:var(--ambline)}
+.block p{margin:0 0 8px}
+.block p:last-child{margin-bottom:0}
+.block.why .body{font-size:1rem;line-height:1.85}
+details.orig{margin-top:10px;border-top:1px dashed #cfe3df;padding-top:8px}
+details.orig summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+details.orig p{margin:8px 0 0;direction:ltr;text-align:left;font-size:.92rem;color:#3f4f4d}
+ul.wronglist{list-style:none;margin:0;padding:0}
+ul.wronglist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem;line-height:1.7}
+ul.wronglist li:last-child{border-bottom:0}
+ul.wronglist .l{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2f1;color:#5a6b70;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:2px}
+ul.wronglist .t{flex:1;min-width:0}
+ul.wronglist .why{display:block;color:#3f4f4d;font-size:.93rem;margin-top:2px;text-align:right}
+ul.wronglist .en-b{text-align:right}
+
+.btn{font:inherit;font-weight:800;border-radius:13px;padding:11px 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:#bcd3ce}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1b6159}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfe3df}
+.btn.small{padding:8px 12px;font-size:.85rem;border-radius:11px}
+
+.result .score{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:6px 0 2px}
+.result .score b{font-size:2.8rem;line-height:1;color:var(--accent);font-weight:800}
+.result .score span{color:var(--muted);font-weight:700}
+.level{text-align:center;font-weight:800;border-radius:999px;padding:7px 18px;display:block;width:fit-content;margin:12px auto 0}
+.lvl-a{background:var(--okbg);color:var(--ok);border:1px solid var(--okline)}
+.lvl-b{background:var(--ambbg);color:var(--amb);border:1px solid var(--ambline)}
+.lvl-c{background:var(--badbg);color:var(--bad);border:1px solid var(--badline)}
+.result h3{margin:0 0 6px;font-size:1rem;color:var(--accent)}
+.wrongjump{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.wrongjump button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:6px 11px;cursor:pointer;border:1.5px solid var(--badline);background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.foot{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center;line-height:1.8}
+.hint{font-size:.86rem;color:var(--muted);margin:0 0 4px}
+.fab{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.side{position:static;order:-1}
+  .map{grid-template-columns:repeat(10,1fr)}
+  .sidebox{padding:12px}
+  .sidescore{margin:0 0 8px}
+  .sidebtns{flex-direction:row;flex-wrap:wrap}
+  .fab{display:inline-flex;position:fixed;inset-inline-start:14px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(22,33,31,.2)}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .card{padding:16px;border-radius:17px}
+  .qtext{font-size:1.06rem}
+  .opt{padding:12px 13px;gap:10px}
+  .opt .txt{font-size:1rem}
+  .brand{font-size:.95rem}
+  #score{display:none}
+  .fab{padding:9px 14px;font-size:.85rem;border-radius:12px}
+  .chip{font-size:.75rem;padding:3px 9px}
+  .map{grid-template-columns:repeat(8,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.casebox{margin:2px 0 12px;border:1px solid var(--line);border-radius:14px;background:#f7faf9;padding:10px 12px}
+.casebox summary{cursor:pointer;font-weight:800;font-size:.9rem;color:var(--accent)}
+.badge.gray{white-space:normal;max-width:100%;line-height:1.45}
+.casebox .cstxt{white-space:pre-wrap;font-size:.9rem;line-height:1.75;color:#33423f;margin-top:8px;max-height:340px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><span class="dot"></span><span>Neurology · <bdi>أصعب ١٥ سؤال</bdi> <span class="chip" style="margin-inline-start:6px">فورماتيف ١–٤</span></span></div>
+      <div class="spacer"></div>
+      <span class="chip ok" id="score">0 صح</span>
+      <span class="chip" id="cnt">0 من 15</span>
+      <span class="chip time" id="clock" dir="ltr">00:00</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="side">
+    <div class="sidebox">
+      <div class="sidetitle"><span>الأسئلة</span><span id="sidecount">0/15</span></div>
+      <div class="sidescore"><b id="sidescore">0</b><span>صح من 15</span></div>
+      <div class="map" id="grid"></div>
+      <div class="sidebtns">
+        <button class="btn small ghost" id="resbtn" type="button">شوف النتيجة</button>
+        <button class="btn small ghost" id="shufbtn" type="button">خلط الأسئلة</button>
+        <button class="btn small" id="resetbtn" type="button">إعادة من الأول</button>
+      </div>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<button class="btn primary fab" id="fab" type="button">النتيجة</button>
+
+<div class="wrap foot">
+  ١٥ سؤال اختياري من الفورماتيف الأربعة: <b>٤</b> من فورماتيف ١، <b>٣</b> من فورماتيف ٢، <b>٤</b> من فورماتيف ٣، <b>٤</b> من فورماتيف ٤ — كلهم غير الأسئلة اللي جت في امتحان الـ٣٠ والـ١٠. نص كل سؤال وخياراته الأربعة منقولين حرفيًا زي ما هم في الفورماتيف، ومفتاح الإجابة والشرح زي ما هما على المنصة. الترتيب عشوائي كل مرة تفتح الصفحة، وفيه زرار «خلط الأسئلة» في القايمة.
+</div>
+
+<script>
+const LETTERS = ["A","B","C","D"];
+const KEY = "neuro-fmt15-v1";
+const QS = [{"id": "F1Q7", "sec": "فورماتيف ١ · سؤال ٧", "q": "What type of cellular infiltration is classically seen on muscle biopsy in polymyositis?", "o": ["Endomysial infiltrate with rimmed vacuoles", "Complete absence of inflammatory cells", "Perifascicular atrophy only", "Peri- and endomysial inflammatory infiltrate"], "a": 3, "why": "في الـpolymyositis الخزعة بتورّي ارتشاح خلايا التهابية حوالين الليف العضلي وجواه (peri- and endomysial).|والفكرة إن الالتهاب بيصيب الليف نفسه من الداخل، مش الأوعية اللي حواليه بس.|والنتيجة إن النمط ده بيفرقه عن الـdermatomyositis اللي بتعمل perifascicular atrophy.|والملاحظة إن الـinclusion body myositis بيبقى فيه endomysial infiltrate مع rimmed vacuoles.|والخلاصة: الارتشاح الـperi- and endomysial هو الصورة الكلاسيكية في الـpolymyositis."}, {"id": "F1Q13", "sec": "فورماتيف ١ · سؤال ١٣", "q": "Facial muscles are characteristically involved in which of the following disorders?", "o": ["Inclusion body myositis", "Myotonic dystrophy and facioscapulohumeral (FSH) dystrophy", "Mitochondrial myopathy alone", "Acute rhabdomyolysis"], "a": 1, "why": "عضلات الوش بتتأثر بشكل مميز في الـmyotonic dystrophy والـfacioscapulohumeral dystrophy.|والفكرة إن كل نوع من الـmuscular dystrophy ليه توزيع مختلف للضعف.|والنتيجة إن الوش مع الكتف والذراع = FSH، والوش مع ptosis وmyotonia = myotonic dystrophy.|والملاحظة إن الـDuchenne والـBecker بيبدأوا من الحوض والفخذ.|والخلاصة: الـmyotonic dystrophy والـFSH هما اللي بيصيبوا عضلات الوش بشكل مميز."}, {"id": "F1Q3", "sec": "فورماتيف ١ · سؤال ٣", "q": "What is the ideal muscle selection to perform an open muscle biopsy?", "o": ["A muscle that is completely atrophied and end-stage", "The weakest muscle available in the body", "A completely normal, unaffected muscle", "A muscle that is only moderately affected"], "a": 3, "why": "العضلة المختارة للـopen muscle biopsy لازم تكون متأثرة بشكل متوسط.|والفكرة إن العضلة المتأثرة تمامًا بتبقى ألياف ميتة ودهون ونسيج ليفي، فمش بتورّي صورة المرض.|والنتيجة إن العضلة السليمة كمان مش مفيدة لأنها مش فيها تغييرات.|والملاحظة إن بنتجنب العضلات اللي فيها حقن أو خزعة EMG قديمة.|والخلاصة: العضلة المتأثرة بشكل متوسط هي الاختيار الأمثل للخزعة."}, {"id": "F1Q16", "sec": "فورماتيف ١ · سؤال ١٦", "q": "What is the serum CK level range typically found in inflammatory myopathies like polymyositis?", "o": ["Exactly zero", "Always completely normal", "Up to 50 times normal (or higher)", "Normal to 10 times normal"], "a": 2, "why": "في الالتهابات العضلية زي الـpolymyositis مستوى الـCK بيوصل لحد ٥٠ ضعف الطبيعي أو أكتر.|والفكرة إن تلف الألياف بيخرّج الـCK للدم، فالمستوى بيعكس نشاط المرض.|والنتيجة إن القياس المتكرر بيساعد في متابعة الاستجابة للعلاج.|والملاحظة إن الـCK ممكن يبقى طبيعي في حالات متقدمة مع ضمور شديد.|والخلاصة: الارتفاع لحد ٥٠ ضعف الطبيعي هو المدى المتوقع في الالتهابات العضلية."}, {"id": "F2Q3", "sec": "فورماتيف ٢ · سؤال ٣", "q": "Which pathological reflexes may appear in the stage of spasticity?", "o": ["Auditory reflexes", "Abdominal and cremasteric reflexes", "Finger, patellar, and adductor reflexes", "Visual reflexes"], "a": 2, "why": "في مرحلة الـspasticity بتظهر منعكسات مرضية في الأصابع والركبة والضامة.|والفكرة إن فقد التثبيط الهرمي بيخلي المنعكسات العميقة تزيد وتظهر ردود غير طبيعية.|والنتيجة إن الفحص بيبين hyperreflexia مع Babinski إيجابي.|والملاحظة إن المنعكسات السطحية زي البطنية والكرمسترية هي اللي بتختفي مش بتظهر.|والخلاصة: منعكسات الأصابع والركبة والضامة هي اللي بتظهر في مرحلة التشنج."}, {"id": "F2Q1", "sec": "فورماتيف ٢ · سؤال ١", "q": "Which of the following represents a cardiac source for embolic infarction?", "o": ["Atherosclerosis", "Mitral stenosis and subacute bacterial endocarditis", "Thrombocytosis", "Anticoagulant drugs"], "a": 1, "why": "المصادر القلبية للـembolic infarction بتبقى من الـmitral stenosis والـsubacute bacterial endocarditis.|والفكرة إن الجلطة بتتكون على الصمام أو في الأذين وتنطلق للمخ.|والنتيجة إن المريض بييجي بانسداد مفاجئ من غير تدرج في الأعراض.|والملاحظة إن الـatherosclerosis مصدر وعائي مش قلبي، والـanticoagulants سبب نزيف.|والخلاصة: الـmitral stenosis والـSBE هما المصدر القلبي للانسداد."}, {"id": "F2Q23", "sec": "فورماتيف ٢ · سؤال ٢٣", "q": "What is the definition of hemiplegia according to the document?", "o": ["Paralysis of the lower limbs only", "Inflammation of peripheral nerves", "Paralysis of one side of the body due to pyramidal tract lesion at any point from its origin down to the fifth cervical segment", "Complete paralysis of the body"], "a": 2, "why": "تعريف الـhemiplegia في المحاضرة: شلل في نصف الجسم بسبب آفة في المسار الهرمي في أي نقطة من أصله لحد القطعة العنقية الخامسة.|والفكرة إن أي قطع في المسار الهرمي في المدى ده بيظهر شلل في الناحية المقابلة.|والنتيجة إن الآفة ممكن تكون في المخ أو جذع المخ أو النخاع العنقي.|والملاحظة إن الآفات تحت C5 بتدي paraplegia مش hemiplegia.|والخلاصة: الشلل النصفي مرتبط بآفة هرمية من المنشأ لحد C5."}, {"id": "F3Q1", "sec": "فورماتيف ٣ · سؤال ١", "q": "A lesion involving the lower end of the spinal cord above L1 and the cauda equina may produce:", "o": ["A mixture of upper and lower motor neuron signs", "Only ocular and bulbar weakness", "Only sensory symptoms", "Only upper motor neuron signs"], "a": 0, "why": "لو الآفة في النهاية السفلية للنخاع فوق L1 ومعاها جذور الكودا إيكوينا، الصورة بتبقى خليط من علامات UMN وLMN.|والفكرة إن النخاع نفسه بيدي UMN، وجذور الكودا إيكوينا اللي حواليه بتدي LMN.|والنتيجة إن المريض بيبقى عنده ضعف مع منعكسات مختلفة المستوى وضعف في المثانة.|والملاحظة إن النخاع بينتهي عند مستوى L1-L2، فتحت كده مفيش نخاع أصلاً.|والخلاصة: آفة النهاية السفلية مع الكودا إيكوينا بتدي صورة مختلطة."}, {"id": "F3Q18", "sec": "فورماتيف ٣ · سؤال ١٨", "q": "Acute intermittent porphyria may present with distal motor neuropathy and:", "o": ["Hypertension and tachycardia", "Isolated visual loss", "Hypotension and bradycardia", "Absent pupillary reactions only"], "a": 0, "why": "في الـacute intermittent porphyria بتيجي نوبات ألم بطني مع أعراض autonomic زي ارتفاع الضغط وسرعة النبض.|والفكرة إن تراكم البورفيرينات بيأثر على الأعصاب، ومنها الأعصاب اللاإرادية.|والنتيجة إن المريض ممكن يظهر بعدها اعتلال عصبي حركي بعيد (distal motor).|والملاحظة إن البول بيغمق بعد التعرض للضوء، والـhyponatremia شائعة في النوبات.|والخلاصة: ارتفاع الضغط والتاكيكارديا من أعراض البورفيريا الحادة المتقطعة."}, {"id": "F3Q22", "sec": "فورماتيف ٣ · سؤال ٢٢", "q": "In Guillain-Barré syndrome, nerve conduction testing (NCT) may show:", "o": ["Slowing, although it may be normal", "No possible abnormality", "Decrement only", "Potentiation only"], "a": 0, "why": "في الـGuillain-Barré syndrome فحص توصيل الأعصاب بيورّي تباطؤ بسبب فقدان الميالين.|والفكرة إن التغيير بيظهر بعد أيام من بداية الضعف، مش من أول يوم.|والنتيجة إن الفحص ممكن يبقى طبيعي في البداية، فبيتعاد بعد أسبوعين تقريبًا.|والملاحظة إن السائل النخاعي بيورّي بروتين عالي مع خلايا قليلة.|والخلاصة: التباطؤ هو المتوقع، لكن الطبيعي في البداية مش بينفي التشخيص."}, {"id": "F3Q24", "sec": "فورماتيف ٣ · سؤال ٢٤", "q": "Vasculitic neuropathy is typically associated with:", "o": ["Sensory level with posterior column sparing", "Patchy motor and sensory loss, pain, and dysaesthesia", "Blue gum line and abdominal pain", "Pure ocular weakness with normal sensation"], "a": 1, "why": "الـvasculitic neuropathy بيدي فقد حركي وحسي متقطع (patchy) مع ألم وحس غريب.|والفكرة إن انسداد الأوعية الصغيرة بيصيب أعصاب مختلفة بشكل غير متناظر، فبيبقى mononeuritis multiplex.|والنتيجة إن المريض بييجي بضعف في توزيع عصب معين وممكن يتنقل لعصب تاني.|والملاحظة إنه بيتلازم مع أمراض روماتيزمية زي الـrheumatoid والـSLE.|والخلاصة: الفقد المتقطع مع الألم والـdysaesthesia هو نمط الاعتلال الوعائي."}, {"id": "F4Q24", "sec": "فورماتيف ٤ · سؤال ٢٤", "q": "Which type of ataxia is combined?", "o": ["Vestibular ataxia", "Cerebellar ataxia", "Sensory ataxia", "Friedreich ataxia"], "a": 3, "why": "الـFriedreich ataxia بتعتبر combined لأن فيها أكتر من نظام متأثر في نفس الوقت.|والفكرة إنها بتصيب المخيخ والعمود الخلفي والمسار الهرمي والأعصاب الطرفية.|والنتيجة إن الفحص بيجمع بين ataxia وفقد حس الوضع وBabinski وareflexia.|والملاحظة إن ده اللي بيفرقها عن الرنح المخيخي الصافي.|والخلاصة: الـFriedreich ataxia هي مثال الرنح المختلط."}, {"id": "F4Q17", "sec": "فورماتيف ٤ · سؤال ١٧", "q": "Which feature is associated with abetalipoproteinaemia in the lecture?", "o": ["Steatorrhea, retinitis pigmentosa, and acanthocytes", "High LDL and HDL levels", "Head titubation without lipid changes", "Normal vitamin A, E, and K levels"], "a": 0, "why": "الـabetalipoproteinaemia بتمنع تكوين الـchylomicrons فبتحصل steatorrhea وسوء امتصاص للفيتامينات الذائبة في الدهون.|والفكرة إن نقص فيتامين E هو اللي بيدي الرنح والأعراض العصبية.|والنتيجة إن المريض بيظهر برنح مع retinitis pigmentosa وخلايا دم حمراء شوكية (acanthocytes).|والملاحظة إن العلاج بجرعات عالية من فيتامين E بيوقف التدهور.|والخلاصة: الـsteatorrhea والـretinitis pigmentosa والـacanthocytes هي الثلاثي المميز."}, {"id": "F4Q1", "sec": "فورماتيف ٤ · سؤال ١", "q": "Which metabolic defect causes Refsum's disease?", "o": ["Defect in copper excretion", "Defect in frataxin expansion", "Defect in phytanic acid metabolism", "Defect in albumin synthesis"], "a": 2, "why": "مرض رفسوم سببه خلل في استقلاب حمض الفيتانيك (phytanic acid) اللي بيتراكم في الأنسجة.|والفكرة إن الحمض ده بييجي من الدهون الحيوانية ومنتجات الألبان.|والنتيجة إن التراكم بيدي رنح واعتلال عصبي وretinitis pigmentosa وصمم.|والملاحظة إن العلاج بيتضمن تقليل الدهون الحيوانية في الأكل.|والخلاصة: خلل استقلاب الـphytanic acid هو سبب مرض رفسوم."}, {"id": "F4Q21", "sec": "فورماتيف ٤ · سؤال ٢١", "q": "Which skeletal abnormality is listed for Friedreich's ataxia?", "o": ["Craniosynostosis", "Pes cavus and scoliosis", "Clubfoot", "Polydactyly"], "a": 1, "why": "من التغييرات الهيكلية المذكورة في رنح فريدريك: القدم الجوفاء (pes cavus) والجنف (scoliosis).|والفكرة إن ضعف العضلات واختلال التوازن بيأثروا على العمود والقدم.|والنتيجة إن التغييرات دي بتظهر بدري وبتساعد في التشخيص.|والملاحظة إن معاها cardiopathy وdiabetes في نسبة من المرضى.|والخلاصة: الـpes cavus والـscoliosis من العلامات الهيكلية في رنح فريدريك."}];
+const app = document.getElementById("app");
+let st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s && s.ans){ st = {ans:s.ans, started:s.started||Date.now(), finished:!!s.finished, totalMs:s.totalMs||0}; }
+}catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(ms){ let t=Math.max(0,Math.floor(ms/1000)); const h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; const p=x=>(x<10?"0":"")+x; return h>0?h+":"+p(m)+":"+p(s):p(m)+":"+p(s); }
+function elapsed(){ return st.finished ? st.totalMs : (Date.now()-st.started); }
+function answered(){ let n=0; QS.forEach(q=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null) n++; }); return n; }
+function correctCount(){ let n=0; QS.forEach(q=>{ if(st.ans[q.id]===q.a) n++; }); return n; }
+
+let order = [];
+function newOrder(){
+  order = QS.slice();
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+}
+
+function cardFor(q, idx){
+  const sec = document.createElement("section");
+  sec.className = "card q"; sec.id = "q"+q.id;
+  let h = "";
+  h += '<div class="qhead"><span class="badge">سؤال '+(idx+1)+'</span><span class="badge gray" dir="ltr">'+esc(q.sec)+'</span></div>';
+  if(q.cs){
+    h += '<details class="casebox"><summary>سياق الحالة · '+esc(q.cs.label)+' · <span dir="ltr">'+esc(q.cs.title)+'</span></summary><div class="cstxt">'+esc(q.cs.scenario)+'</div></details>';
+  }
+  h += '<div class="qtext en">'+esc(q.q)+'</div>';
+  q.o.forEach((o,i)=>{
+    h += '<button class="opt" data-opt="'+i+'" type="button"><span class="letter">'+LETTERS[i]+'</span><span class="txt">'+esc(o)+'</span><span class="mark"></span></button>';
+  });
+  h += '<div class="fb"></div>';
+  sec.innerHTML = h;
+  sec.querySelectorAll("[data-opt]").forEach(b=>{
+    b.addEventListener("click", ()=>{ const i = parseInt(b.getAttribute("data-opt"),10); st.ans[q.id] = i; save(); paint(q); refresh(); });
+  });
+  return sec;
+}
+
+function feedback(q, chosen){
+  const ok = (chosen === q.a);
+  let h = '<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ إجابة صحيحة":"✕ إجابة غلط")+'<span class="pill">الإجابة الصح: '+LETTERS[q.a]+'</span></div>';
+  h += '<div class="block why"><h4>ليه دي الإجابة الصح <span class="tag src">الشرح</span></h4><div class="body">'+esc(q.why).split("|").join("<br>")+'</div>';
+  h += '</div>';
+  return h;
+}
+
+function paint(q){
+  const sec = document.getElementById("q"+q.id);
+  if(!sec) return;
+  const chosen = st.ans[q.id];
+  const has = (chosen!==undefined && chosen!==null);
+  sec.querySelectorAll(".opt").forEach((b,i)=>{
+    b.classList.remove("correct","wrong","picked");
+    const mk = b.querySelector(".mark");
+    mk.textContent = "";
+    if(has){
+      if(i===q.a){ b.classList.add("correct"); mk.textContent="✓"; mk.style.color="#1a7a52"; }
+      else if(i===chosen){ b.classList.add("wrong"); mk.textContent="✕"; mk.style.color="#ad382c"; }
+    }
+  });
+  sec.querySelector(".fb").innerHTML = has ? feedback(q, chosen) : "";
+}
+
+function render(){
+  app.innerHTML = "";
+  order.forEach((q,i)=> app.appendChild(cardFor(q,i)));
+  const res = document.createElement("section");
+  res.className = "card result"; res.id = "result";
+  app.appendChild(res);
+  order.forEach(paint);
+  refresh();
+}
+
+function refresh(){
+  const n = answered(), c = correctCount();
+  document.getElementById("cnt").textContent = n+" من "+QS.length;
+  document.getElementById("score").textContent = c+" صح";
+  document.getElementById("sidecount").textContent = n+"/"+QS.length;
+  document.getElementById("sidescore").textContent = c;
+  document.getElementById("prog").style.width = (n/QS.length*100).toFixed(1)+"%";
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+  order.forEach((q,i)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.textContent=(i+1); b.setAttribute("data-jump",q.id);
+    b.addEventListener("click",()=>{ const el=document.getElementById("q"+q.id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+    const a = st.ans[q.id];
+    if(a!==undefined && a!==null) b.className = (a===q.a ? "right" : "miss");
+    g.appendChild(b);
+  });
+  renderResult();
+}
+
+function renderResult(){
+  const res = document.getElementById("result");
+  if(!res) return;
+  const n = answered(), c = correctCount(), total = QS.length;
+  const pct = Math.round(c/total*100);
+  let lvl = "ذاكر تاني", cls = "lvl-c";
+  if(pct>=85){ lvl="ممتاز"; cls="lvl-a"; } else if(pct>=70){ lvl="جيد"; cls="lvl-b"; } else if(pct>=50){ lvl="مقبول، محتاج مراجعة"; cls="lvl-b"; }
+  let h = '<h3>النتيجة</h3>';
+  h += '<div class="score"><b>'+c+'</b><span>من '+total+'</span><span style="font-weight:800;color:var(--muted)">('+pct+'%)</span></div>';
+  h += '<div class="level '+cls+'">'+lvl+'</div>';
+  h += '<p class="hint" style="text-align:center;margin-top:12px">جاوبت على '+n+' سؤال'+(n<total?'، فاضل '+(total-n)+' من غير إجابة':'، كمّلت كل الأسئلة')+' · الوقت '+fmt(elapsed())+'</p>';
+  const wrong = [];
+  order.forEach((q,i)=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null && a!==q.a) wrong.push({q:q,i:i}); });
+  if(wrong.length){
+    h += '<div class="block" style="margin-top:14px"><h4>الأسئلة اللي غلطت فيها ('+wrong.length+')</h4><div class="wrongjump">';
+    wrong.forEach(w=>{ h += '<button type="button" data-jump="'+w.q.id+'">سؤال '+(w.i+1)+'</button>'; });
+    h += '</div></div>';
+  } else if(n>0){
+    h += '<div class="block" style="margin-top:14px"><h4>مفيش ولا غلطة لحد الآن</h4></div>';
+  }
+  h += '<div class="nav"><button class="btn primary" id="restart" type="button">إعادة الاختبار من الأول</button><button class="btn ghost" id="top" type="button">رجوع لأول سؤال</button></div>';
+  res.innerHTML = h;
+  res.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{ const el=document.getElementById("q"+b.getAttribute("data-jump")); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }));
+  document.getElementById("restart").addEventListener("click", reset);
+  document.getElementById("top").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+}
+
+function reset(){
+  st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+  save(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("resetbtn").addEventListener("click", ()=>{
+  if(confirm("تحب تمسح كل الإجابات وتبدأ من الأول؟")) reset();
+});
+document.getElementById("resbtn").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("fab").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("shufbtn").addEventListener("click", ()=>{
+  newOrder(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+newOrder();
+render();
+setInterval(()=>{ document.getElementById("clock").textContent = fmt(elapsed()); }, 1000);
+
+</script>
+</body>
+</html>
