@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Neurology — أصعب ٣٠ سؤال من الفورماتيف</title>
+<style>
+:root{
+  --bg:#eef3f2; --card:#ffffff; --ink:#16211f; --muted:#5d6f6c; --line:#dde6e3;
+  --accent:#1f6f66; --accent2:#2e8c80; --soft:#e9f3f1;
+  --ok:#1a7a52; --okbg:#e8f6ee; --okline:#8fd3b0;
+  --bad:#ad382c; --badbg:#fbecea; --badline:#e3a49d;
+  --amb:#87630f; --ambbg:#fbf3dd; --ambline:#e4cd93;
+  --sh:0 1px 2px rgba(22,33,31,.05), 0 10px 26px rgba(22,33,31,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0 0}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.1px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent2);display:inline-block}
+.spacer{flex:1}
+.chip{font-size:.82rem;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.chip.time{background:#f4f6f8;color:#4a5b63;border-color:#dde4e8}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.bar{height:6px;background:#e3eae8;border-radius:99px;overflow:hidden;margin:9px 0 10px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+
+.layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:16px;align-items:start;padding-top:16px}
+aside.side{position:sticky;top:96px}
+.sidebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.sidetitle{font-size:.8rem;font-weight:800;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sidescore{display:flex;align-items:baseline;gap:6px;justify-content:center;margin:2px 0 12px}
+.sidescore b{font-size:1.7rem;color:var(--accent);line-height:1;font-weight:800}
+.sidescore span{font-size:.82rem;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.map button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:7px 0;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:#4a5b63}
+.map button:hover{border-color:#bcd3ce}
+.map button.right{background:var(--okbg);border-color:var(--okline);color:var(--ok)}
+.map button.miss{background:var(--badbg);border-color:var(--badline);color:var(--bad)}
+.sidebtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+main{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.card+.card{margin-top:14px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;white-space:nowrap}
+.badge.gray{background:#f4f6f8;color:#5a6b70;border-color:#e1e7e9}
+.qtext{font-size:1.12rem;font-weight:650;line-height:1.6;margin:2px 0 16px;unicode-bidi:plaintext;text-align:left}
+.en{unicode-bidi:plaintext;text-align:left}
+.en-b{display:block;unicode-bidi:plaintext;text-align:left;font-weight:650}
+.ens{unicode-bidi:isolate}
+
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;background:#fbfdfc;border:1.6px solid var(--line);border-radius:15px;padding:13px 15px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;text-align:start;transition:border-color .15s,background .15s,transform .05s}
+.opt:active{transform:scale(.995)}
+.opt:hover{border-color:#bcd3ce;background:#f7fbfa}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-top:1px}
+.opt .txt{flex:1;unicode-bidi:plaintext;text-align:left;font-size:1.02rem;line-height:1.55}
+.opt.picked{border-color:var(--accent);background:#f2faf8}
+.opt.correct{border-color:var(--okline);background:var(--okbg)}
+.opt.correct .letter{background:#cdeedd;color:#136b45}
+.opt.wrong{border-color:var(--badline);background:var(--badbg)}
+.opt.wrong .letter{background:#f6d5d1;color:#8e2b21}
+.opt .mark{flex:0 0 auto;font-weight:800;font-size:1rem;margin-top:3px}
+
+.verdict{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-weight:800;font-size:1rem;flex-wrap:wrap}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--bad)}
+.verdict .pill{border-radius:999px;padding:3px 12px;font-size:.85rem;border:1px solid}
+.verdict.ok .pill{background:var(--okbg);border-color:var(--okline)}
+.verdict.no .pill{background:var(--badbg);border-color:var(--badline)}
+.block{border-radius:14px;padding:14px 16px;margin:12px 0;border:1px solid var(--line);background:#fafcfb}
+.block.why{border-right:4px solid var(--accent);background:var(--soft);border-color:#d6e8e4}
+.block h4{margin:0 0 8px;font-size:.86rem;letter-spacing:.2px;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 7px;border:1px solid}
+.tag.src{background:#fff;color:var(--accent);border-color:#bcd8d3}
+.tag.add{background:var(--ambbg);color:var(--amb);border-color:var(--ambline)}
+.block p{margin:0 0 8px}
+.block p:last-child{margin-bottom:0}
+.block.why .body{font-size:1rem;line-height:1.85}
+details.orig{margin-top:10px;border-top:1px dashed #cfe3df;padding-top:8px}
+details.orig summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+details.orig p{margin:8px 0 0;direction:ltr;text-align:left;font-size:.92rem;color:#3f4f4d}
+ul.wronglist{list-style:none;margin:0;padding:0}
+ul.wronglist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem;line-height:1.7}
+ul.wronglist li:last-child{border-bottom:0}
+ul.wronglist .l{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2f1;color:#5a6b70;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:2px}
+ul.wronglist .t{flex:1;min-width:0}
+ul.wronglist .why{display:block;color:#3f4f4d;font-size:.93rem;margin-top:2px;text-align:right}
+ul.wronglist .en-b{text-align:right}
+
+.btn{font:inherit;font-weight:800;border-radius:13px;padding:11px 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:#bcd3ce}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1b6159}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfe3df}
+.btn.small{padding:8px 12px;font-size:.85rem;border-radius:11px}
+
+.result .score{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:6px 0 2px}
+.result .score b{font-size:2.8rem;line-height:1;color:var(--accent);font-weight:800}
+.result .score span{color:var(--muted);font-weight:700}
+.level{text-align:center;font-weight:800;border-radius:999px;padding:7px 18px;display:block;width:fit-content;margin:12px auto 0}
+.lvl-a{background:var(--okbg);color:var(--ok);border:1px solid var(--okline)}
+.lvl-b{background:var(--ambbg);color:var(--amb);border:1px solid var(--ambline)}
+.lvl-c{background:var(--badbg);color:var(--bad);border:1px solid var(--badline)}
+.result h3{margin:0 0 6px;font-size:1rem;color:var(--accent)}
+.wrongjump{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.wrongjump button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:6px 11px;cursor:pointer;border:1.5px solid var(--badline);background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.foot{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center;line-height:1.8}
+.hint{font-size:.86rem;color:var(--muted);margin:0 0 4px}
+.fab{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.side{position:static;order:-1}
+  .map{grid-template-columns:repeat(10,1fr)}
+  .sidebox{padding:12px}
+  .sidescore{margin:0 0 8px}
+  .sidebtns{flex-direction:row;flex-wrap:wrap}
+  .fab{display:inline-flex;position:fixed;inset-inline-start:14px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(22,33,31,.2)}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .card{padding:16px;border-radius:17px}
+  .qtext{font-size:1.06rem}
+  .opt{padding:12px 13px;gap:10px}
+  .opt .txt{font-size:1rem}
+  .brand{font-size:.95rem}
+  #score{display:none}
+  .fab{padding:9px 14px;font-size:.85rem;border-radius:12px}
+  .chip{font-size:.75rem;padding:3px 9px}
+  .map{grid-template-columns:repeat(8,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.casebox{margin:2px 0 12px;border:1px solid var(--line);border-radius:14px;background:#f7faf9;padding:10px 12px}
+.casebox summary{cursor:pointer;font-weight:800;font-size:.9rem;color:var(--accent)}
+.badge.gray{white-space:normal;max-width:100%;line-height:1.45}
+.casebox .cstxt{white-space:pre-wrap;font-size:.9rem;line-height:1.75;color:#33423f;margin-top:8px;max-height:340px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><span class="dot"></span><span>Neurology · <bdi>أصعب ٣٠ سؤال</bdi> <span class="chip" style="margin-inline-start:6px">فورماتيف ١–٤</span></span></div>
+      <div class="spacer"></div>
+      <span class="chip ok" id="score">0 صح</span>
+      <span class="chip" id="cnt">0 من 30</span>
+      <span class="chip time" id="clock" dir="ltr">00:00</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="side">
+    <div class="sidebox">
+      <div class="sidetitle"><span>الأسئلة</span><span id="sidecount">0/30</span></div>
+      <div class="sidescore"><b id="sidescore">0</b><span>صح من 30</span></div>
+      <div class="map" id="grid"></div>
+      <div class="sidebtns">
+        <button class="btn small ghost" id="resbtn" type="button">شوف النتيجة</button>
+        <button class="btn small ghost" id="shufbtn" type="button">خلط الأسئلة</button>
+        <button class="btn small" id="resetbtn" type="button">إعادة من الأول</button>
+      </div>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<button class="btn primary fab" id="fab" type="button">النتيجة</button>
+
+<div class="wrap foot">
+  ٣٠ سؤال اختياري من الفورماتيف الأربعة: <b>٨</b> من فورماتيف ١، <b>٨</b> من فورماتيف ٢، <b>٨</b> من فورماتيف ٣، <b>٦</b> من فورماتيف ٤. نص كل سؤال وخياراته الأربعة منقولين حرفيًا زي ما هم في الفورماتيف، ومفتاح الإجابة والشرح زي ما هما على المنصة. الترتيب عشوائي كل مرة تفتح الصفحة، وفيه زرار «خلط الأسئلة» في القايمة.
+</div>
+
+<script>
+const LETTERS = ["A","B","C","D"];
+const KEY = "neuro-fmt30-v1";
+const QS = [{"id": "F1q10", "sec": "فورماتيف ١ · سؤال ١٠", "q": "Which class of acute migraine medications has a high eﬃcacy with up to 70% response within 2 hours, but is contraindicated in coronary artery disease?", "o": ["Barbiturates", "Triptans", "Simple analgesics", "Antihistamines"], "a": 1, "why": "الـtriptans من أدوية نوبة الـmigraine بفاعلية عالية، وبتحقق استجابة لحد ٧٠ بالمئة في ساعتين، وممنوعة في أمراض الشرايين التاجية.|والفكرة إنها بتعمل تضييق في الأوعية، فممنوعة لما يكون فيه خطر على القلب.|والنتيجة إنها فعالة لكن لازم اختيار المريض المناسب.|والملاحظة إن المسكنات البسيطة أقل فاعلية في النوبات الشديدة.|والخلاصة: الـtriptans هي الفئة الموصوفة مع منعها في مرض الشرايين التاجية."}, {"id": "F1q11", "sec": "فورماتيف ١ · سؤال ١١", "q": "What is the opening pressure (OP) ﬁnding in 60% of subarachnoid hemorrhage (SAH) cases during lumbar puncture?", "o": ["Decreased", "Normal", "Fluctuating to zero", "Elevated"], "a": 3, "why": "في حوالي ٦٠ بالمئة من حالات الـSAH بيكون ضغط فتح السائل النخاعي مرتفع.|والفكرة إن الدم في المسافة تحت العنكبوتية بيعطل امتصاص السائل، فبيتراكم ويرفع الضغط.|والنتيجة إن القياس بيبان أعلى من الطبيعي في أغلب الحالات.|والملاحظة إن القياس لوحده مش تشخيصي، والدم في السائل هو الأهم.|والخلاصة: ضغط الفتح بيكون مرتفع في ٦٠ بالمئة من حالات الـSAH."}, {"id": "F1q14", "sec": "فورماتيف ١ · سؤال ١٤", "q": "Which cranial nerve is most often aﬀected in ophthalmoplegic migraine?", "o": ["2nd cranial nerve", "5th cranial nerve", "3rd cranial nerve", "7th cranial nerve"], "a": 2, "why": "في الـophthalmoplegic migraine العصب اللي بيتأثر غالبًا هو الثالث.|والفكرة إن العصب الثالث بيغذي معظم عضلات العين الخارجية ويرفع الجفن.|والنتيجة إن المريض بييجي بشلل في حركة العين وتدلي الجفن مع الصداع.|والملاحظة إن لازم استبعاد الأسباب الخطيرة زي تمدد الأوعية قبل التشخيص.|والخلاصة: العصب الثالث هو الأكثر تأثرًا في الـophthalmoplegic migraine."}, {"id": "F1q18", "sec": "فورماتيف ١ · سؤال ١٨", "q": "What is a key clinical feature of upper motor neuron (UMN) facial paralysis?", "o": ["Paralysis of the muscles of the lower half of the face on the opposite side", "Inability to close the eye with the eyeball rolling upward", "Hypotonia and hyporeﬂexia", "Paralysis of both upper and lower halves of the face on the same side"], "a": 0, "why": "في شلل الوجه المركزي بيتأثر النصف السفلي من الوجه في الناحية المقابلة.|والفكرة إن العضلات العلوية بتاخد تعصيب من الناحيتين، والسفلية من ناحية واحدة.|والنتيجة إن الجبهة بتتحرك طبيعي والجزء السفلي هو اللي بيتأثر.|والملاحظة إن ده بيفرق الشلل المركزي عن الطرفي.|والخلاصة: شلل النصف السفلي في الناحية المقابلة هو علامة الشلل المركزي."}, {"id": "F1q24", "sec": "فورماتيف ١ · سؤال ٢٤", "q": "What are the typical electromyography (EMG) features of a myopathic disorder?", "o": ["Decreased motor unit action potential duration and amplitudes with increased polyphasic potentials", "Total electrical silence at rest and during contraction", "Increased motor unit action potential duration and amplitudes", "Giant sharp waves only"], "a": 0, "why": "في الاضطراب الميوباثي، الـEMG بيبان فيه نقص في مدة وسعة جهد الوحدة الحركية مع زيادة الجهد متعدد الأطوار.|والفكرة إن الألياف العضلية بتتأثر بشكل غير متساوٍ، فالجهد بيتفتت.|والنتيجة إن الشكل ده بيفرق الميوباثي عن الاعتلال العصبي.|والملاحظة إن النمط العصبي بالعكس بيطول المدة ويزيد السعة.|والخلاصة: نقص المدة والسعة مع زيادة الأطوار المتعددة هو نمط الميوباثي."}, {"id": "F1q32", "sec": "فورماتيف ١ · سؤال ٣٢", "q": "In inclusion body myositis (IBM), which speciﬁc muscle groups are particularly involved?", "o": ["Diaphragm exclusively", "Extraocular eye muscles", "Finger ﬂexors and quadriceps", "Biceps and triceps"], "a": 2, "why": "في الـinclusion body myositis العضلات اللي بتتأثر بشكل مميز هي قابضات الأصابع والعضلة الرباعية في الفخذ.|والفكرة إن النمط ده مختلف عن باقي الالتهابات العضلية اللي بتصيب العضلات القريبة عمومًا.|والنتيجة إن المريض بييجي بضعف في قبضة اليد وصعوبة في الوقوف والصعود.|والملاحظة إن الضعف بيبقى غير متناظر في حالات كتير.|والملاحظة إن العضلات البصرية والبلع بتفضل سليمة في المراحل الأولى.|والخلاصة: قابضات الأصابع والعضلة الرباعية هي العضلات المميزة في الـIBM."}, {"id": "F1q33", "sec": "فورماتيف ١ · سؤال ٣٣", "q": "In a lower motor neurone (LMN) facial nerve lesion (Bell's palsy), which of the following is observed?", "o": ["Paralysis strictly limited to the lower half of the face on the opposite side", "Inability to raise the eyebrow with absence of wrinkles", "Hyperreﬂexia and hypertonia", "Spares the upper half of the face"], "a": 1, "why": "في إصابة العصب الوجهي الطرفية زي شلل بل، المريض مابيقدرش يرفع الحاجب وبتختفي تجاعيد الجبهة.|والفكرة إن العصب الطرفي بيغذي النصفين العلوي والسفلي، فالشلل بيشملهم كلهم.|والنتيجة إن الفحص بيبين جبهة ملساء وعين مابتتقفلش.|والملاحظة إن الشلل المركزي بيحفظ حركة الجبهة لأنها بتاخد تعصيب من الناحيتين.|والملاحظة إن فقدان إغلاق العين بيحتاج حماية للقرنية.|والخلاصة: عدم القدرة على رفع الحاجب واختفاء تجاعيد الجبهة هي علامة الإصابة الطرفية."}, {"id": "F1q36", "sec": "فورماتيف ١ · سؤال ٣٦", "q": "In the forearm exercise test, what is the normal response in lactate concentration within the ﬁrst 2 minutes after exercise?", "o": ["No change in lactate concentration", "A 10-fold decrease", "A complete drop of lactate to zero", "A 2- or 3-fold increase in lactate concentration"], "a": 3, "why": "في اختبار مجهود الساعد، الاستجابة الطبيعية هي زيادة اللاكتات من ٢ إلى ٣ أضعاف خلال أول دقيقتين بعد المجهود.|والفكرة إن العضلة بتتحول للتمثيل اللاهوائي فبتنتج لاكتات.|والنتيجة إن الزيادة دي بتثبت إن مسار الجليكوجين شغال.|والملاحظة إن عدم الزيادة بيدل على خلل في استقلاب الجليكوجين.|والملاحظة إن الاختبار بيتعمل مع قياس الأمونيا في بعض الحالات.|والخلاصة: زيادة من ٢ إلى ٣ أضعاف هي الاستجابة الطبيعية."}, {"id": "F2q9", "sec": "فورماتيف ٢ · سؤال ٩", "q": "Which superﬁcial reﬂexes are lost in the stage of spasticity?", "o": ["Deep reﬂexes", "Knee and elbow reﬂexes", "Abdominal and cremasteric reﬂexes", "Finger reﬂexes"], "a": 2, "why": "في مرحلة التشنج بتختفي المنعكسات السطحية زي البطنية والكرمسترية.|والفكرة إن المنعكسات السطحية بتحتاج مسار قشري سليم، ولما المسار الهرمي بيتأثر بيختفي المنعكس.|والنتيجة إن اختفاءها في ناحية واحدة بيدعم وجود آفة هرمية.|والملاحظة إن المنعكسات العميقة في نفس المرحلة بتزيد مش بتختفي.|والخلاصة: المنعكسات البطنية والكرمسترية هي السطحية اللي بتختفي في التشنج."}, {"id": "F2q11", "sec": "فورماتيف ٢ · سؤال ١١", "q": "Hypertonia in the stage of spasticity is more prominent in which muscles?", "o": ["Abdominal muscles", "Antigravity and adductors", "Distal extremity muscles only", "Simple ﬂexor muscles"], "a": 1, "why": "الزيادة في التوتر العضلي في مرحلة التشنج بتكون أكثر وضوحًا في العضلات المضادة للجذب والضامة.|والفكرة إن العضلات اللي بتشتغل ضد الجذب هي اللي بتبقى أكثر تشنجًا في الشلل النصفي.|والنتيجة إن الرجل بتبان ممدودة والذراع مثنية قريبة من الجسم.|والملاحظة إن التوزيع ده بيدي الشكل المميز للشلل النصفي التشنجي.|والخلاصة: العضلات المضادة للجذب والضامة هي الأكثر توترًا في التشنج."}, {"id": "F2q13", "sec": "فورماتيف ٢ · سؤال ١٣", "q": "The stage of ﬂaccidity (shock stage) in acute onset lasts for how long?", "o": ["1 year", "1 to 2 weeks", "3 to 6 weeks", "6 months"], "a": 2, "why": "مرحلة الارتخاء في البداية الحادة بتستمر من ٣ إلى ٦ أسابيع.|والفكرة إن بعد الآفة الحادة بيحصل تثبيط مؤقت للنشاط الشوكي، وبعدها بيرجع التشنج تدريجيًا.|والنتيجة إن المريض في الأول بيكون رخو، وبعدها بيظهر التشنج.|والملاحظة إن المدة بتختلف من مريض للتاني، والرقم ده متوسط.|والخلاصة: مرحلة الارتخاء بتستمر من ٣ إلى ٦ أسابيع."}, {"id": "F2q14", "sec": "فورماتيف ٢ · سؤال ١٤", "q": "Intracerebral hemorrhage usually occurs from which artery?", "o": ["Lenticulostriate artery from the MCA", "Basilar artery", "Internal carotid artery", "Vertebral artery"], "a": 0, "why": "النزيف داخل المخ بيحصل عادة من الشرايين العدسية المخططة الفارغة من الشريان الدماغي الأوسط.|والفكرة إن الأوعية دي بتغذي العقد القاعدية وبتتأثر بارتفاع الضغط.|والنتيجة إن المنطقة دي هي الأكثر عرضة للنزيف.|والملاحظة إن النزيف هنا بيدي شلل نصفي في الناحية المقابلة.|والخلاصة: الشريان العدسي المخطط من الأوسط هو مصدر النزيف المعتاد."}, {"id": "F2q17", "sec": "فورماتيف ٢ · سؤال ١٧", "q": "In crossed hemiplegia, where is the cranial nerve paralysis (LMN) located?", "o": ["On the opposite side", "No cranial nerve paralysis", "On the same side", "In the entire body"], "a": 2, "why": "في الشلل النصفي المتقاطع، شلل الأعصاب القحفية من نوع العصبون السفلي بيقع في نفس ناحية الآفة.|والفكرة إن الأعصاب القحفية بتخرج من جذع المخ في ناحية الآفة، والمسار الهرمي بيعبر بعد كده.|والنتيجة إن شلل الوجه أو العين في ناحية والضعف في الناحية التانية.|والملاحظة إن النمط ده بيساعد في تحديد مكان الآفة بدقة.|والملاحظة إن فهمه بيمنع الخطأ في تحديد الجهة.|والخلاصة: شلل العصب القحفي في الشلل المتقاطع في نفس ناحية الآفة."}, {"id": "F2q21", "sec": "فورماتيف ٢ · سؤال ٢١", "q": "Paralysis in the stage of spasticity is more prominent in which muscles?", "o": ["Proximal and extensor muscles", "Respiratory muscles", "Progravity and distal muscles", "Facial muscles only"], "a": 2, "why": "في مرحلة التشنج، الضعف بيلاحظ أكتر في العضلات المضادة للجذب والبعيدة.|والفكرة إن العضلات دي هي اللي بتتحكم في الحركات الدقيقة والوضع، فبتضعف أكتر.|والنتيجة إن المريض بيبقى عنده صعوبة في الحركات الدقيقة زي فتح الأصابع.|والملاحظة إن ده بيفرق الشلل الهرمي عن الضعف العضلي القريب.|والخلاصة: العضلات المضادة للجذب والبعيدة هي الأكثر تأثرًا بالضعف في التشنج."}, {"id": "F2q26", "sec": "فورماتيف ٢ · سؤال ٢٦", "q": "In crossed hemiplegia (brain stem lesion), where is the UMN paralysis located?", "o": ["In the lower limbs only", "On the same side of the lesion", "On the opposite side of the lesion", "In facial muscles only"], "a": 2, "why": "في الشلل المتقاطع، الشلل الجسمي من نوع العصبون العلوي بيقع في الناحية المقابلة للآفة.|والفكرة إن المسار الهرمي بيعبر في النخاع المستطيل تحت مستوى الآفة.|والنتيجة إن الآفة في ناحية والضعف في الناحية التانية.|والملاحظة إن شلل الأعصاب القحفية في نفس ناحية الآفة.|والملاحظة إن النمط ده بيساعد في تحديد المستوى بدقة.|والخلاصة: الشلل الحركي العلوي في الشلل المتقاطع في الناحية المقابلة للآفة."}, {"id": "F2q27", "sec": "فورماتيف ٢ · سؤال ٢٧", "q": "In spinal cord lesions (Brown-Séquard syndrome), how is the condition described?", "o": ["No paralysis at all", "The side losing movement loses all sensation completely", "Paralysis on both sides with complete loss of sensation", "The side losing movement has pain sensation and vice versa"], "a": 3, "why": "في متلازمة براون سيكار، الناحية اللي فيها شلل حركي بتفقد الإحساس بالألم والحرارة في الناحية المقابلة، والعكس.|والفكرة إن المسار الحركي بيقطع في نفس ناحية الآفة، ومسار الألم والحرارة بيعبر في النخاع.|والنتيجة إن نصف النخاع المصاب بيدي ضعف في ناحيته وفقد ألم وحرارة في الناحية التانية.|والملاحظة إن الإحساس باللمس والوضع بيفضل محفوظ نسبيًا في ناحية الآفة.|والخلاصة: الناحية اللي بتفقد الحركة بتفقد الألم في الناحية المقابلة، والعكس."}, {"id": "F3q6", "sec": "فورماتيف ٣ · سؤال ٦", "q": "An attack of hypokalaemic periodic paralysis may last:", "o": ["Several months without interruption", "Seconds only", "A few minutes only", "Hours to days"], "a": 3, "why": "نوبة شلل دوري ناقص البوتاسيوم بتستمر من ساعات لأيام.|والفكرة إن نقص البوتاسيوم بيعمل فرط استقطاب في غشاء العضلة فبيمنع الانقباض.|والنتيجة إن الضعف بيستمر لحد ما البوتاسيوم يرجع لمستواه الطبيعي.|والملاحظة إن النوبة بتتحفز بالكربوهيدرات والراحة بعد المجهود.|والخلاصة: النوبة بتستمر ساعات لأيام."}, {"id": "F3q9", "sec": "فورماتيف ٣ · سؤال ٩", "q": "Hyperkalaemic periodic paralysis is associated with a mutation in:", "o": ["ACh receptor antibodies", "SCN4A", "CACNA1S", "Poliovirus"], "a": 1, "why": "الشلل الدوري زائد البوتاسيوم مرتبط بطفرة في جين SCN4A.|والفكرة إن الجين بيكود قناة الصوديوم في غشاء العضلة، والطفرة بتخلي القناة ماتقفلش بشكل طبيعي.|والنتيجة إن العضلة بتبقى في حالة عدم استقطاب مستمر والضعف بيحصل.|والملاحظة إن النوع ده نادر مقارنة بالنوع ناقص البوتاسيوم.|والخلاصة: جين SCN4A هو المرتبط بالشلل الدوري زائد البوتاسيوم."}, {"id": "F3q12", "sec": "فورماتيف ٣ · سؤال ١٢", "q": "Hypokalaemic periodic paralysis is associated with a mutation in:", "o": ["CACNA1S", "ACh receptor gene only", "SCN4A", "VLCFA"], "a": 0, "why": "الشلل الدوري ناقص البوتاسيوم مرتبط بطفرة في جين CACNA1S.|والفكرة إن الجين بيكود قناة الكالسيوم في العضلة، والخلل بيأثر على استقطاب الغشاء.|والنتيجة إن البوتاسيوم بينخفض أثناء النوبة والضعف بيحصل.|والملاحظة إن النوع ده أشهر من النوع زائد البوتاسيوم.|والخلاصة: جين CACNA1S هو المرتبط بالنوع ناقص البوتاسيوم."}, {"id": "F3q14", "sec": "فورماتيف ٣ · سؤال ١٤", "q": "In myasthenia gravis, tendon reﬂexes are usually:", "o": ["Pendular", "Exaggerated", "Absent", "Intact"], "a": 3, "why": "في الـmyasthenia gravis المنعكسات الوترية بتبقى سليمة عادة.|والفكرة إن المرض في الوصلة العصبية العضلية، فالقوس المنعكس الحسي والحركي مازال شغال.|والنتيجة إن الفحص بيبين منعكسات طبيعية مع ضعف واضح.|والملاحظة إن غياب المنعكسات بيوجه لتشخيص تاني زي اعتلال الأعصاب.|والخلاصة: المنعكسات الوترية سليمة في الـmyasthenia gravis."}, {"id": "F3q19", "sec": "فورماتيف ٣ · سؤال ١٩", "q": "Lambert-Eaton syndrome is associated with which EMG ﬁnding?", "o": ["Myopathic units only", "Decrement", "Complete absence of motor responses in all cases", "Potentiation"], "a": 3, "why": "متلازمة لامبرت إيتون بتبين زيادة في استجابة العضلة مع التكرار في الفحص الكهربي.|والفكرة إن الضعف بيقل مع تكرار الانقباض لأن الكالسيوم بيتراكم في النهاية العصبية وبيزود إفراز الأستيل كولين.|والنتيجة إن الفحص بيبين زيادة في سعة الاستجابة بعد المجهود.|والملاحظة إن ده عكس الـmyasthenia اللي بيحصل فيها تناقص.|والخلاصة: زيادة الاستجابة هي اللي بتميز متلازمة لامبرت إيتون في الفحص الكهربي."}, {"id": "F3q20", "sec": "فورماتيف ٣ · سؤال ٢٠", "q": "Anterior spinal artery syndrome is characterized by acute ﬂaccid paralysis with:", "o": ["Complete preservation of all motor function", "Sensory level and sparing of posterior columns", "Fluctuating weakness and intact reﬂexes", "Isolated facial weakness"], "a": 1, "why": "متلازمة الشريان النخاعي الأمامي بتتميز بشلل رخو حاد مع مستوى حسي وحفظ العمود الخلفي.|والفكرة إن الشريان بيغذي النصف الأمامي من النخاع، والعمود الخلفي بياخد تروية من شرايين تانية.|والنتيجة إن الحس بالوضع والاهتزاز بيفضل سليم مع فقد الألم والحرارة.|والملاحظة إن النمط ده بيساعد في التفريق عن الأسباب التانية.|والخلاصة: مستوى حسي مع حفظ العمود الخلفي هو ما يميز متلازمة الشريان النخاعي الأمامي."}, {"id": "F3q26", "sec": "فورماتيف ٣ · سؤال ٢٦", "q": "An attack of hyperkalaemic periodic paralysis typically lasts:", "o": ["Minutes to hours", "Hours to days", "Years", "Several weeks"], "a": 0, "why": "نوبة الشلل الدوري زائد البوتاسيوم بتستمر من دقائق لساعات.|والفكرة إن ارتفاع البوتاسيوم بيسبب عدم استقطاب مؤقت في غشاء العضلة.|والنتيجة إن النوبة قصيرة مقارنة بالنوع ناقص البوتاسيوم.|والملاحظة إن الطبيب بيسجل عدد النوبات ووقتها.|والخلاصة: النوبة بتستمر من دقائق لساعات."}, {"id": "F3q27", "sec": "فورماتيف ٣ · سؤال ٢٧", "q": "Which investigation ﬁnding may support Guillain-Barré syndrome?", "o": ["Positive stool culture in every case", "Increased CPK with myopathic EMG", "Increased CSF protein with few cells", "Low serum lead level"], "a": 2, "why": "من نتائج الفحوص اللي بتدعم متلازمة جيان باريه ارتفاع البروتين في السائل النخاعي مع قلة الخلايا.|والفكرة إن الالتهاب بيصيب جذور الأعصاب فبيزود نفاذية الحاجز ويرفع البروتين من غير خلايا كثيرة.|والنتيجة إن الفحص بيدعم التشخيص.|والملاحظة إن الفحص بيتكرر بعد أيام من بداية الأعراض.|والخلاصة: ارتفاع البروتين مع قلة الخلايا من النتائج الداعمة."}, {"id": "F4q7", "sec": "فورماتيف ٤ · سؤال ٧", "q": "What type of mutation occurs in the Frataxin gene in Friedreich's ataxia?", "o": ["Trinucleotide GAA mutation", "Nonsense point mutation only", "Entire chromosome duplication", "Deletion of exon 1"], "a": 0, "why": "في رنح فريدريك بيحصل تكرار ثلاثي للنيوكليوتيد GAA في جين الفراتاكسين.|والفكرة إن التكرار بيقلل إنتاج البروتين في الميتوكوندريا.|والنتيجة إن الخلايا اللي بتحتاج طاقة كتير زي الأعصاب والقلب بتتأثر.|والملاحظة إن عدد التكرارات بيأثر على شدة المرض وسنه.|والخلاصة: تكرار GAA هو الطفرة في رنح فريدريك."}, {"id": "F4q15", "sec": "فورماتيف ٤ · سؤال ١٥", "q": "What is the typical age of onset range listed for Friedreich's ataxia?", "o": ["1-3 years", "5-15 years", "40-60 years", "20-40 years"], "a": 1, "why": "سن البداية المعتاد في رنح فريدريك من ٥ إلى ١٥ سنة.|والفكرة إن المرض بيبدأ في الطفولة أو المراهقة في معظم الحالات.|والنتيجة إن المريض بييجي بضعف في المشية وصعوبة في الجري.|والملاحظة إن البداية في سن أكبر أقل شيوعًا.|والخلاصة: من ٥ إلى ١٥ سنة هو المدى المذكور."}, {"id": "F4q18", "sec": "فورماتيف ٤ · سؤال ١٨", "q": "Which chromosome locus is listed for ataxia telangiectasia?", "o": ["Chr 9q13", "Chr 4q22", "Chr 11q22.3", "Chr 8q13"], "a": 2, "why": "موضع الكروموسوم المذكور للرنح التوسعي الشعري هو 11q22.3.|والفكرة إن الجين المصاب هو ATM والموضع على الكروموسوم ١١.|والنتيجة إن التحليل الجيني هو اللي بيثبت المرض.|والملاحظة إن المرض بيتسمح بتوسع في الأوعية الدموية والجلد.|والخلاصة: الموضع المذكور هو 11q22.3."}, {"id": "F4q20", "sec": "فورماتيف ٤ · سؤال ٢٠", "q": "Which ADCA type is characterized by pigmentary retinopathy?", "o": ["ADCA type I", "ADCA type II", "Episodic ataxia type I", "ADCA type III"], "a": 1, "why": "النوع التاني من الرنح المخيخي الوراثي السائد بيتميز بالتهاب الشبكية الصباغي.|والفكرة إن الأنواع بتتقسم حسب الأعراض المصاحبة، والنوع التاني بيصيب شبكية العين.|والنتيجة إن المريض بييجي برنح وتدهور في الرؤية.|والملاحظة إن النوع الأول بيصيب الأعصاب الطرفية والنوع التالت بيصيب النخاع.|والخلاصة: النوع التاني هو اللي بيتسمح بالتهاب الشبكية الصباغي."}, {"id": "F4q23", "sec": "فورماتيف ٤ · سؤال ٢٣", "q": "Which division corresponds to the archicerebellum?", "o": ["Cerebrocerebellum", "Pontocerebellum", "Spinocerebellum", "Vestibulocerebellum"], "a": 3, "why": "القسم الدهليزي المخيخي هو المقابل للـarchicerebellum.|والفكرة إن المخيخ بيتقسم تشريحيًا ووظيفيًا لثلاثة أقسام، والقسم الأقدم هو الدهليزي.|والنتيجة إنه مسؤول عن التوازن وحركة العين.|والملاحظة إن القسم ده بيتصل بالجهاز الدهليزي.|والخلاصة: الـvestibulocerebellum هو المقابل للـarchicerebellum."}, {"id": "F4q27", "sec": "فورماتيف ٤ · سؤال ٢٧", "q": "What is the fast phase direction of coarse nystagmus in cerebellar disease?", "o": ["Always upward", "In the direction of the lesion", "Opposite to the lesion", "Always downward"], "a": 1, "why": "في مرض المخيخ، الرأرأة الخشنة بتتجه مرحلتها السريعة في اتجاه الآفة.|والفكرة إن المخيخ بيعدل حركة العين، والخلل بيخلي التصحيح يتجه ناحية الآفة.|والنتيجة إن اتجاه الرأرأة بيساعد في تحديد ناحية الآفة.|والملاحظة إن الرأرأة بتتفحص بطلب النظر لجهات مختلفة.|والخلاصة: المرحلة السريعة بتتجه في اتجاه الآفة."}];
+const app = document.getElementById("app");
+let st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s && s.ans){ st = {ans:s.ans, started:s.started||Date.now(), finished:!!s.finished, totalMs:s.totalMs||0}; }
+}catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(ms){ let t=Math.max(0,Math.floor(ms/1000)); const h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; const p=x=>(x<10?"0":"")+x; return h>0?h+":"+p(m)+":"+p(s):p(m)+":"+p(s); }
+function elapsed(){ return st.finished ? st.totalMs : (Date.now()-st.started); }
+function answered(){ let n=0; QS.forEach(q=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null) n++; }); return n; }
+function correctCount(){ let n=0; QS.forEach(q=>{ if(st.ans[q.id]===q.a) n++; }); return n; }
+
+let order = [];
+function newOrder(){
+  order = QS.slice();
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+}
+
+function cardFor(q, idx){
+  const sec = document.createElement("section");
+  sec.className = "card q"; sec.id = "q"+q.id;
+  let h = "";
+  h += '<div class="qhead"><span class="badge">سؤال '+(idx+1)+'</span><span class="badge gray" dir="ltr">'+esc(q.sec)+'</span></div>';
+  if(q.cs){
+    h += '<details class="casebox"><summary>سياق الحالة · '+esc(q.cs.label)+' · <span dir="ltr">'+esc(q.cs.title)+'</span></summary><div class="cstxt">'+esc(q.cs.scenario)+'</div></details>';
+  }
+  h += '<div class="qtext en">'+esc(q.q)+'</div>';
+  q.o.forEach((o,i)=>{
+    h += '<button class="opt" data-opt="'+i+'" type="button"><span class="letter">'+LETTERS[i]+'</span><span class="txt">'+esc(o)+'</span><span class="mark"></span></button>';
+  });
+  h += '<div class="fb"></div>';
+  sec.innerHTML = h;
+  sec.querySelectorAll("[data-opt]").forEach(b=>{
+    b.addEventListener("click", ()=>{ const i = parseInt(b.getAttribute("data-opt"),10); st.ans[q.id] = i; save(); paint(q); refresh(); });
+  });
+  return sec;
+}
+
+function feedback(q, chosen){
+  const ok = (chosen === q.a);
+  let h = '<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ إجابة صحيحة":"✕ إجابة غلط")+'<span class="pill">الإجابة الصح: '+LETTERS[q.a]+'</span></div>';
+  h += '<div class="block why"><h4>ليه دي الإجابة الصح <span class="tag src">الشرح</span></h4><div class="body">'+esc(q.why).split("|").join("<br>")+'</div>';
+  h += '</div>';
+  return h;
+}
+
+function paint(q){
+  const sec = document.getElementById("q"+q.id);
+  if(!sec) return;
+  const chosen = st.ans[q.id];
+  const has = (chosen!==undefined && chosen!==null);
+  sec.querySelectorAll(".opt").forEach((b,i)=>{
+    b.classList.remove("correct","wrong","picked");
+    const mk = b.querySelector(".mark");
+    mk.textContent = "";
+    if(has){
+      if(i===q.a){ b.classList.add("correct"); mk.textContent="✓"; mk.style.color="#1a7a52"; }
+      else if(i===chosen){ b.classList.add("wrong"); mk.textContent="✕"; mk.style.color="#ad382c"; }
+    }
+  });
+  sec.querySelector(".fb").innerHTML = has ? feedback(q, chosen) : "";
+}
+
+function render(){
+  app.innerHTML = "";
+  order.forEach((q,i)=> app.appendChild(cardFor(q,i)));
+  const res = document.createElement("section");
+  res.className = "card result"; res.id = "result";
+  app.appendChild(res);
+  order.forEach(paint);
+  refresh();
+}
+
+function refresh(){
+  const n = answered(), c = correctCount();
+  document.getElementById("cnt").textContent = n+" من "+QS.length;
+  document.getElementById("score").textContent = c+" صح";
+  document.getElementById("sidecount").textContent = n+"/"+QS.length;
+  document.getElementById("sidescore").textContent = c;
+  document.getElementById("prog").style.width = (n/QS.length*100).toFixed(1)+"%";
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+  order.forEach((q,i)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.textContent=(i+1); b.setAttribute("data-jump",q.id);
+    b.addEventListener("click",()=>{ const el=document.getElementById("q"+q.id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+    const a = st.ans[q.id];
+    if(a!==undefined && a!==null) b.className = (a===q.a ? "right" : "miss");
+    g.appendChild(b);
+  });
+  renderResult();
+}
+
+function renderResult(){
+  const res = document.getElementById("result");
+  if(!res) return;
+  const n = answered(), c = correctCount(), total = QS.length;
+  const pct = Math.round(c/total*100);
+  let lvl = "ذاكر تاني", cls = "lvl-c";
+  if(pct>=85){ lvl="ممتاز"; cls="lvl-a"; } else if(pct>=70){ lvl="جيد"; cls="lvl-b"; } else if(pct>=50){ lvl="مقبول، محتاج مراجعة"; cls="lvl-b"; }
+  let h = '<h3>النتيجة</h3>';
+  h += '<div class="score"><b>'+c+'</b><span>من '+total+'</span><span style="font-weight:800;color:var(--muted)">('+pct+'%)</span></div>';
+  h += '<div class="level '+cls+'">'+lvl+'</div>';
+  h += '<p class="hint" style="text-align:center;margin-top:12px">جاوبت على '+n+' سؤال'+(n<total?'، فاضل '+(total-n)+' من غير إجابة':'، كمّلت كل الأسئلة')+' · الوقت '+fmt(elapsed())+'</p>';
+  const wrong = [];
+  order.forEach((q,i)=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null && a!==q.a) wrong.push({q:q,i:i}); });
+  if(wrong.length){
+    h += '<div class="block" style="margin-top:14px"><h4>الأسئلة اللي غلطت فيها ('+wrong.length+')</h4><div class="wrongjump">';
+    wrong.forEach(w=>{ h += '<button type="button" data-jump="'+w.q.id+'">سؤال '+(w.i+1)+'</button>'; });
+    h += '</div></div>';
+  } else if(n>0){
+    h += '<div class="block" style="margin-top:14px"><h4>مفيش ولا غلطة لحد الآن</h4></div>';
+  }
+  h += '<div class="nav"><button class="btn primary" id="restart" type="button">إعادة الاختبار من الأول</button><button class="btn ghost" id="top" type="button">رجوع لأول سؤال</button></div>';
+  res.innerHTML = h;
+  res.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{ const el=document.getElementById("q"+b.getAttribute("data-jump")); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }));
+  document.getElementById("restart").addEventListener("click", reset);
+  document.getElementById("top").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+}
+
+function reset(){
+  st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+  save(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("resetbtn").addEventListener("click", ()=>{
+  if(confirm("تحب تمسح كل الإجابات وتبدأ من الأول؟")) reset();
+});
+document.getElementById("resbtn").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("fab").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("shufbtn").addEventListener("click", ()=>{
+  newOrder(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+newOrder();
+render();
+setInterval(()=>{ document.getElementById("clock").textContent = fmt(elapsed()); }, 1000);
+
+</script>
+</body>
+</html>
