@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>امتحان النيورو · ٣٠ سؤال أصعب</title>
+<style>
+:root{
+  --bg:#eef3f2; --card:#ffffff; --ink:#16211f; --muted:#5d6f6c; --line:#dde6e3;
+  --accent:#1f6f66; --accent2:#2e8c80; --soft:#e9f3f1;
+  --ok:#1a7a52; --okbg:#e8f6ee; --okline:#8fd3b0;
+  --bad:#ad382c; --badbg:#fbecea; --badline:#e3a49d;
+  --amb:#87630f; --ambbg:#fbf3dd; --ambline:#e4cd93;
+  --sh:0 1px 2px rgba(22,33,31,.05), 0 10px 26px rgba(22,33,31,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0 0}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.1px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent2);display:inline-block}
+.spacer{flex:1}
+.chip{font-size:.82rem;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.chip.time{background:#f4f6f8;color:#4a5b63;border-color:#dde4e8}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.bar{height:6px;background:#e3eae8;border-radius:99px;overflow:hidden;margin:9px 0 10px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+
+.layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:16px;align-items:start;padding-top:16px}
+aside.side{position:sticky;top:96px}
+.sidebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px}
+.sidetitle{font-size:.8rem;font-weight:800;color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sidescore{display:flex;align-items:baseline;gap:6px;justify-content:center;margin:2px 0 12px}
+.sidescore b{font-size:1.7rem;color:var(--accent);line-height:1;font-weight:800}
+.sidescore span{font-size:.82rem;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.map button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:7px 0;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:#4a5b63}
+.map button:hover{border-color:#bcd3ce}
+.map button.right{background:var(--okbg);border-color:var(--okline);color:var(--ok)}
+.map button.miss{background:var(--badbg);border-color:var(--badline);color:var(--bad)}
+.sidebtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+main{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.card+.card{margin-top:14px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--accent);border:1px solid #cfe3df;white-space:nowrap}
+.badge.gray{background:#f4f6f8;color:#5a6b70;border-color:#e1e7e9}
+.qtext{font-size:1.12rem;font-weight:650;line-height:1.6;margin:2px 0 16px;unicode-bidi:plaintext;text-align:left}
+.en{unicode-bidi:plaintext;text-align:left}
+.en-b{display:block;unicode-bidi:plaintext;text-align:left;font-weight:650}
+.ens{unicode-bidi:isolate}
+
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;background:#fbfdfc;border:1.6px solid var(--line);border-radius:15px;padding:13px 15px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;text-align:start;transition:border-color .15s,background .15s,transform .05s}
+.opt:active{transform:scale(.995)}
+.opt:hover{border-color:#bcd3ce;background:#f7fbfa}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-top:1px}
+.opt .txt{flex:1;unicode-bidi:plaintext;text-align:left;font-size:1.02rem;line-height:1.55}
+.opt.picked{border-color:var(--accent);background:#f2faf8}
+.opt.correct{border-color:var(--okline);background:var(--okbg)}
+.opt.correct .letter{background:#cdeedd;color:#136b45}
+.opt.wrong{border-color:var(--badline);background:var(--badbg)}
+.opt.wrong .letter{background:#f6d5d1;color:#8e2b21}
+.opt .mark{flex:0 0 auto;font-weight:800;font-size:1rem;margin-top:3px}
+
+.verdict{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-weight:800;font-size:1rem;flex-wrap:wrap}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--bad)}
+.verdict .pill{border-radius:999px;padding:3px 12px;font-size:.85rem;border:1px solid}
+.verdict.ok .pill{background:var(--okbg);border-color:var(--okline)}
+.verdict.no .pill{background:var(--badbg);border-color:var(--badline)}
+.block{border-radius:14px;padding:14px 16px;margin:12px 0;border:1px solid var(--line);background:#fafcfb}
+.block.why{border-right:4px solid var(--accent);background:var(--soft);border-color:#d6e8e4}
+.block h4{margin:0 0 8px;font-size:.86rem;letter-spacing:.2px;color:var(--accent);font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 7px;border:1px solid}
+.tag.src{background:#fff;color:var(--accent);border-color:#bcd8d3}
+.tag.add{background:var(--ambbg);color:var(--amb);border-color:var(--ambline)}
+.block p{margin:0 0 8px}
+.block p:last-child{margin-bottom:0}
+.block.why .body{font-size:1rem;line-height:1.85}
+details.orig{margin-top:10px;border-top:1px dashed #cfe3df;padding-top:8px}
+details.orig summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+details.orig p{margin:8px 0 0;direction:ltr;text-align:left;font-size:.92rem;color:#3f4f4d}
+ul.wronglist{list-style:none;margin:0;padding:0}
+ul.wronglist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem;line-height:1.7}
+ul.wronglist li:last-child{border-bottom:0}
+ul.wronglist .l{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2f1;color:#5a6b70;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:2px}
+ul.wronglist .t{flex:1;min-width:0}
+ul.wronglist .why{display:block;color:#3f4f4d;font-size:.93rem;margin-top:2px;text-align:right}
+ul.wronglist .en-b{text-align:right}
+
+.btn{font:inherit;font-weight:800;border-radius:13px;padding:11px 18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:#bcd3ce}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1b6159}
+.btn.ghost{background:#fff;color:var(--accent);border-color:#cfe3df}
+.btn.small{padding:8px 12px;font-size:.85rem;border-radius:11px}
+
+.result .score{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:6px 0 2px}
+.result .score b{font-size:2.8rem;line-height:1;color:var(--accent);font-weight:800}
+.result .score span{color:var(--muted);font-weight:700}
+.level{text-align:center;font-weight:800;border-radius:999px;padding:7px 18px;display:block;width:fit-content;margin:12px auto 0}
+.lvl-a{background:var(--okbg);color:var(--ok);border:1px solid var(--okline)}
+.lvl-b{background:var(--ambbg);color:var(--amb);border:1px solid var(--ambline)}
+.lvl-c{background:var(--badbg);color:var(--bad);border:1px solid var(--badline)}
+.result h3{margin:0 0 6px;font-size:1rem;color:var(--accent)}
+.wrongjump{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.wrongjump button{font:inherit;font-weight:800;font-size:.82rem;border-radius:9px;padding:6px 11px;cursor:pointer;border:1.5px solid var(--badline);background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.foot{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center;line-height:1.8}
+.hint{font-size:.86rem;color:var(--muted);margin:0 0 4px}
+.fab{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.side{position:static;order:-1}
+  .map{grid-template-columns:repeat(10,1fr)}
+  .sidebox{padding:12px}
+  .sidescore{margin:0 0 8px}
+  .sidebtns{flex-direction:row;flex-wrap:wrap}
+  .fab{display:inline-flex;position:fixed;inset-inline-start:14px;bottom:16px;z-index:40;box-shadow:0 8px 22px rgba(22,33,31,.2)}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .card{padding:16px;border-radius:17px}
+  .qtext{font-size:1.06rem}
+  .opt{padding:12px 13px;gap:10px}
+  .opt .txt{font-size:1rem}
+  .brand{font-size:.95rem}
+  #score{display:none}
+  .fab{padding:9px 14px;font-size:.85rem;border-radius:12px}
+  .chip{font-size:.75rem;padding:3px 9px}
+  .map{grid-template-columns:repeat(8,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.casebox{margin:2px 0 12px;border:1px solid var(--line);border-radius:14px;background:#f7faf9;padding:10px 12px}
+.casebox summary{cursor:pointer;font-weight:800;font-size:.9rem;color:var(--accent)}
+.casebox .cstxt{white-space:pre-wrap;font-size:.9rem;line-height:1.75;color:#33423f;margin-top:8px;max-height:340px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><span class="dot"></span><span>امتحان النيورو · <bdi>٣٠ سؤال</bdi> <span class="chip" style="margin-inline-start:6px">عشوائي</span></span></div>
+      <div class="spacer"></div>
+      <span class="chip ok" id="score">0 صح</span>
+      <span class="chip" id="cnt">0 من 30</span>
+      <span class="chip time" id="clock" dir="ltr">00:00</span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="side">
+    <div class="sidebox">
+      <div class="sidetitle"><span>الأسئلة</span><span id="sidecount">0/30</span></div>
+      <div class="sidescore"><b id="sidescore">0</b><span>صح من 30</span></div>
+      <div class="map" id="grid"></div>
+      <div class="sidebtns">
+        <button class="btn small ghost" id="resbtn" type="button">شوف النتيجة</button>
+        <button class="btn small ghost" id="shufbtn" type="button">خلط الأسئلة</button>
+        <button class="btn small" id="resetbtn" type="button">إعادة من الأول</button>
+      </div>
+    </div>
+  </aside>
+  <main id="app"></main>
+</div>
+
+<button class="btn primary fab" id="fab" type="button">النتيجة</button>
+
+<div class="wrap foot">
+  ٣٠ سؤال اختياري: <b>١٥</b> من امتحان <span class="en" dir="ltr">Section 1</span> و<b>١٥</b> من امتحان الكيسز. نص كل سؤال وخياراته الأربعة منقولين حرفيًا زي ما هم، من غير أي تغيير في الصياغة أو ترتيب الخيارات. الترتيب عشوائي كل مرة تفتح الصفحة، وفيه زرار «خلط الأسئلة» في القايمة. الشرح المعلَّم <b>«من الملف»</b> مبني على نص الملف، والمعلَّم <b>«إضافة»</b> شرح إضافي.
+</div>
+
+<script>
+const LETTERS = ["A","B","C","D"];
+const KEY = "neuro-top30-v1";
+const QS = [{"id":"s1-15","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"During confrontation testing of the visual field, the examiner sits in front of the patient at approximately:","o":["10–20 cm","30–50 cm","60–100 cm","200–300 cm"],"a":2,"why":"في اختبار الـ confrontation للـ visual field، الملف بيقول تقعد قدام المريض على مسافة 60–100 سم وعينك في مستوى عينه.","orig":"Sit in front of the patient at a distance of 60–100 cm.","w":["10–20 سم قريب جدًا ومش المسافة المذكورة.","30–50 سم مش المسافة المذكورة.","","200–300 سم بعيد جدًا؛ عند المسافة دي الـ field نفسه بيتقاس بالـ perimeter."]},{"id":"s1-16","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"Which feature distinguishes oculomotor (III) ptosis from sympathetic (Horner's) ptosis?","o":["Partial ptosis with enophthalmos","Complete ptosis with mydriasis and divergent squint","Bilateral ptosis with normal pupils","Absence of frontalis action only"],"a":1,"why":"الـ III nerve: ptosis كامل + mydriasis (pupil متسعة وثابتة) + divergent squint. الـ Horner: ptosis جزئي + miosis + enophthalmos + anhydrosis.","orig":"Oculomotor nerve paralysis: ptosis is complete with mydriasis and divergent squint. Sympathetic (Horner's): ptosis is partial with miosis, enophthalmos and anhydrosis.","w":["ده وصف الـ Horner's (ptosis جزئي + enophthalmos)، مش الـ III.","","الـ ptosis الثنائي مع pupils طبيعية ده الـ myasthenia gravis.","غياب حركة الـ frontalis لوحده مش اللي بيفرّق؛ اللي بيفرّق الدرجة والحدقة والـ squint."]},{"id":"s1-18","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"In unilateral trigeminal motor paralysis of the pterygoids, jaw deviation on opening occurs:","o":["Away from the diseased side","To the diseased side","Upward without lateral shift","Only with bilateral involvement"],"a":1,"why":"في شلل الـ pterygoid من ناحية واحدة، الفك بينحرف ناحية الناحية المريضة لأن العضلة السليمة بتدفعه للناحية التانية.","orig":"Pterygoids: Unilateral paralysis: Deviation of the jaw to the diseased side.","w":["عكس الملف: الانحراف ناحية المريض مش ناحية السليم.","","الملف بيقول انحراف واضح ناحية المريض، مش لفوق من غير انحراف.","الشلل الثنائي هو اللي بيعمل عدم قدرة على فتح الفم ضد مقاومة، من غير انحراف."]},{"id":"s1-19","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"An exaggerated jaw reflex (afferent Cr V, efferent Cr V) indicates a bilateral UMN lesion:","o":["Below the pons","Above the motor nucleus of Cr V (above the pons)","In the cerebellar vermis","In the peripheral mandibular nerve"],"a":1,"why":"الـ jaw reflex exaggerated معناه UMN lesion فوق الـ motor nucleus بتاع V، أي فوق الـ pons (زي الـ pseudobulbar palsy).","orig":"An exaggerated reflex … denotes a bilateral U.M.N.L. above the motor nucleus of the 5th cranial nerve i.e., above the pons as in pseudobulbar palsy.","w":["إصابة تحت الـ pons بتدّي L.M.N. lesion، ووقتها الرفلكس بيقل أو يغيب مش بيزيد.","","الـ cerebellar vermis مالوش علاقة بالـ jaw reflex.","إصابة الـ mandibular nerve الطرفي بتدّي L.M.N. pattern (ضعف عضلات المضغ وضمور)."]},{"id":"s1-20","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"In UMN facial paralysis compared with LMN facial paralysis:","o":["Both upper and lower face on the same side are paralysed","Voluntary movement is spared while emotional movement is lost","Upper face is spared; lower face is paralysed on the opposite side","Associated hemiplegia is always crossed"],"a":2,"why":"في الـ UMN facial palsy الوجه العلوي سليم (لأنه واخد supply من الناحيتين) والوجه السفلي مشلول في الجهة المقابلة للإصابة.","orig":"U.M.N.L.: Upper face: Normal — Lower face: Paralysed … Paralysis of the muscles of lower half of the face on the opposite side of the lesion.","w":["شلل الوجه كله في نفس الناحية ده الـ L.M.N. (Bell's palsy).","في الـ UMN الملف بيقول العكس: الحركة الإرادية بتتأثر والـ emotional والـ associative بيتحفظوا.","","في الـ UMN الـ hemiplegia بتكون في نفس ناحية الشلل، والـ crossed بتحصل في الـ L.M.N."]},{"id":"s1-22","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"On Rinne's and Weber's tests, conductive deafness is characterized by:","o":["AC > BC; Weber lateralized to normal ear","BC > AC; Weber lateralized to affected ear","Both AC and BC diminished; Weber central","BC absent; Weber lateralized to normal ear"],"a":1,"why":"في الـ conductive deafness الصوت بيوصل للـ cochlea أحسن عن طريق العظم: BC > AC، والـ Weber بيتجه ناحية الودن المصابة.","orig":"Conductive deafness: Bone conduction is better than air conduction. Weber's test: The vibrations are heard in the affected ear.","w":["AC > BC و Weber ناحية الودن السليمة ده الـ normal.","","نقص الاتنين مع Weber في النص ده الـ nerve deafness.","غياب الـ BC خالص مش وصف الـ conductive deafness في الملف."]},{"id":"s1-23","sec":"Section 1 · Mental Function, Speech & Cranial Nerves","q":"If the uvula deviates on inspection, it deviates:","o":["Towards the paralysed side","Towards the healthy side","Only during phonation in UMN lesions","Inferiorly into the pharynx"],"a":1,"why":"الـ uvula بتنجذب ناحية الناحية السليمة، لأن عضلات الناحية المشلولة بترتخي.","orig":"Open the patient's mouth and inspect the uvula. Normally it is central. If it is deviated, it is towards the healthy side.","w":["عكس الملف: الانحراف ناحية السليمة.","","الانحراف بيبان في الراحة وفي الكلام، مش خاص بالـ UMN.","الملف مبيقولش إنها تنزل للبلعوم."]},{"id":"s1-25","sec":"Section 1 · Motor System & Reflexes","q":"Spontaneous contraction of a single muscle fibre, hardly visible except in the tongue, is a:","o":["Fasciculation","Fibrillation","Myoclonus","Tremor"],"a":1,"why":"الـ fibrillation = انقباض تلقائي لليفة عضلية واحدة، وبالكاد تبان إلا في اللسان.","orig":"Fibrillation: is a spontaneous contraction of a single muscle fibre. It is hardly visible except in the tongue.","w":["الـ fasciculation = انقباض مجموعة ألياف، وبتكون ظاهرة وملموسة.","","الـ myoclonus مش موجود في تعريفات الملف هنا.","الـ tremor حركة إيقاعية لمنطقة كاملة، مش ليفة واحدة."]},{"id":"s1-26","sec":"Section 1 · Motor System & Reflexes","q":"Which feature belongs to spasticity rather than rigidity?","o":["Proximal > distal distribution","Lead-pipe or cog-wheel resistance","Clasp-knife character and hyperreflexia","Hyporeflexia"],"a":2,"why":"الـ spasticity (pyramidal lesion) طابعها clasp-knife مع hyperreflexia، والتوزيع فيها distal > proximal.","orig":"Spasticity: Clasp-knife … Deep reflexes: Hyperreflexia.","w":["الـ proximal > distal ده توزيع الـ rigidity مش الـ spasticity.","الـ lead-pipe و cog-wheel دول الـ rigidity (extrapyramidal).","","الـ hyporeflexia من صفات الـ rigidity، والـ spasticity معاها hyperreflexia."]},{"id":"s1-29","sec":"Section 1 · Motor System & Reflexes","q":"Which deep reflex is normally absent and indicates a UMN lesion when present?","o":["Biceps reflex","Triceps reflex","Supraspinatus reflex","Knee reflex"],"a":2,"why":"الـ supraspinatus reflex طبيعي إنه غايب؛ لو ظهر يبقى فيه UMN lesion فوق مستوى C3–4.","orig":"Supraspinatus (C 3, 4) and finger (C8, T1) reflexes: They are normally absent. If present, they indicate an U.M.N.L.","w":["الـ biceps reflex (C5,6) رفلكس طبيعي موجود عند السليم.","الـ triceps reflex (C6,7) رفلكس طبيعي موجود.","","الـ knee reflex (L2,3,4) رفلكس طبيعي موجود عند السليم. (الملف فيه سطر متناقض بيقول إنه طبيعي غايب، وده غلط في الملف نفسه، والصح إن الـ supraspinatus هو اللي طبيعي غايب.)"]},{"id":"s1-31","sec":"Section 1 · Motor System & Reflexes","q":"Organic clonus differs from hysterical clonus because organic clonus:","o":["Persists despite release of stretch","Stops with release of stretch of the muscle","Occurs only in the wrist","Is absent in UMN lesions"],"a":1,"why":"الـ organic clonus (UMN lesion حقيقي) بيقف أول ما تبطل شد العضلة؛ الـ hysterical بيفضل مستمر.","orig":"Organic clonus … stops with release of the stretch of the muscle. Hysterical: persists in spite of release.","w":["الاستمرار بعد إطلاق الشد ده صفة الـ hysterical clonus، مش الـ organic.","","الـ clonus بيتعمل في الرسغ والكاحل والـ patella، مش الرسغ بس.","الـ organic clonus هو نفسه علامة الـ UMN lesion، مش غايب فيها."]},{"id":"s1-32","sec":"Section 1 · Motor System & Reflexes","q":"Which method elicits the plantar response by squeezing the Achilles tendon?","o":["Oppenheim's method","Gordon's method","Schaefer's method","Gonda's method"],"a":2,"why":"الـ Schaefer's method = عصر الـ tendo Achilles بقوة لاستدعاء الـ plantar response.","orig":"Schaefer's method: The tendon Achilles is firmly squeezed.","w":["الـ Oppenheim = ضغط قوي على عظم القصبة (tibia) من فوق لتحت.","الـ Gordon = عصر عضلات السمانة (calf).","","الـ Gonda = ثني الإصبع الثالث والرابع بشويش وبعدين إطلاقهم."]},{"id":"s1-33","sec":"Section 1 · Sensory System, Coordination & Gait","q":"Which sensory root supplies the nipple level (thorax)?","o":["T2","T4","T10","T12"],"a":1,"why":"الملف بيقول T4 بيغذي مستوى الحلمة (nipple)، و T10 بيغذي مستوى السرة.","orig":"T2–T7 Thorax (T4 → nipple).","w":["T2 فوق، عند أعلى الصدر.","","T10 عند مستوى السرة (umbilicus).","T12 عند مستوى الـ inguinal ligament."]},{"id":"s1-35","sec":"Section 1 · Sensory System, Coordination & Gait","q":"Swaying or loss of balance that appears ONLY when the eyes are closed indicates:","o":["Cerebellar ataxia","Sensory ataxia","Vestibular neuritis","Hemiplegia"],"a":1,"why":"الميلان اللي بيظهر بس لما يقفل عينه = sensory ataxia (فقد الحس العميق).","orig":"Romberg's test: If present — With eyes open or closed = cerebellar ataxia. Only with closed eyes = sensory ataxia.","w":["الـ cerebellar ataxia بيظهر الميلان بعين مفتوحة أو مقفولة.","","الـ vestibular neuritis بيعمل vertigo و nystagmus، مش Romberg بصورته دي.","الـ hemiplegia بتعمل ضعف في ناحية، مش swaying بيفرق مع العين."]},{"id":"s1-40","sec":"Section 1 · Sensory System, Coordination & Gait","q":"Which gait pattern is associated with posterior column lesions (SCD, tabes dorsalis)?","o":["Scissor gait","Waddling gait","Stamping gait","Circumduction gait"],"a":2,"why":"الـ posterior column lesions (SCD و tabes dorsalis) بيعملوا stamping gait: المريض بيرفع رجله ويضرب الأرض بقوة ليعرف مكانها.","orig":"Post. column — S.C.D. & tabes dorsalis — Stamping \"Strike forcibly the ground\".","w":["الـ scissor gait للـ bilateral UMN lesion (paraplegia).","الـ waddling gait للـ myopathy.","","الـ circumduction gait للـ hemiplegia (UMN lesion ناحية واحدة)."]},{"id":"c1q1","sec":"Case 1 · Stroke · internal capsule","q":"Which anatomical site best explains dense, proportional weakness of the left face, arm, and leg equally?","o":["Left primary motor cortex","Right internal capsule (posterior limb)","Right ventral pons","Thoracic spinal cord"],"a":1,"why":"الألياف الحركية الهابطة (corticospinal) متجمعة ومتراصة في الـinternal capsule، فإصابة posterior limb بتعمل ضعف متناسب (proportional) في الوجه والذراع والرجل في الجهة المقابلة. والكيس نفسه بيحدد المكان كده: شلل نصفي كثيف متناسب + شلل وجهي من نوع UMN (الجبهة سليمة) = posterior limb للـinternal capsule اليمين، مش القشرة ولا الـbrainstem.","orig":"Descending motor fibers are densely compacted in the internal capsule, causing proportional contralateral face/arm/leg weakness.","w":["القشرة الحركية اليسرى بتدي ضعف في الجهة اليمنى مش الشمال، وكمان تمثيل الوجه والذراع والرجل فيها موزع على مناطق مختلفة (ACA وMCA) فالضعف بيطلع غير متساوي، مش متناسب زي الكيس.","","إصابة الـventral pons بتدي علامات متصالبة (alternating): شلل عصب قحفي في نفس الجهة + شلل نصفي في الجهة المقابلة، مش شلل نصفي متناسب لوحده، وكمان الوجه فيها بيبقى LMN (الجبهة متأثرة).","النخاع الصدري بيأثر على الرجلين بس (paraplegia) ومستحيل يعمل ضعف في الوجه والذراع."],"cs":{"label":"كيس ١","title":"64-year-old female · acute ischemic stroke","scenario":"Patient: 64-year-old female\nChief Complaint: Sudden-onset weakness of the left arm, left leg, and left lower face that began 2 hours ago.\n\nHistory:\nHer husband noticed her left arm drop while she was holding a mug and her speech became slightly slurred. She has a history of atrial fibrillation (not taking anticoagulation) and hypertension. No head trauma, seizure, or fever.\n\nPhysical Examination:\n  Vitals: BP 178/96 mmHg, HR 94 bpm (irregularly irregular), RR 16/min, SpO2 98%.\n  Motor: Left-sided spastic hemiplegia (face, arm, and leg equally affected; strength 1/5 on the left, 5/5 on the right).\n  Reflexes: Increased deep tendon reflexes on the left (3+) with a positive left Babinski sign.\n  Cranial Nerves: Left lower facial droop sparing the forehead (able to wrinkle both sides of the forehead equally). Extraocular movements intact.\n  Sensory: Mildly decreased pinprick and touch on the left side.\n  Speech: Mild dysarthria; comprehension and repetition are intact."}},{"id":"c1q6","sec":"Case 1 · Stroke · internal capsule","q":"Why does a pure internal capsule lesion typically produce equal weakness in the arm and leg compared to a cortical MCA stroke?","o":["Corticospinal fibers are tightly packed together in the internal capsule","The internal capsule only carries sensory fibers","MCA strokes never affect the arm","The internal capsule is located below the pyramidal decussation"],"a":0,"why":"في القشرة، تمثيل الوجه والذراع والرجل متفرق على أقاليم مختلفة (ACA للرجل، MCA للوجه والذراع)، فالضعف بيطلع غير متساوي. أما في الـinternal capsule فالألياف بتتقارب في حزمة صغيرة، فأي إصابة فيها بتضربهم كلهم مع بعض = ضعف متساوي.","orig":"On the cortex, face/arm/leg are spread out (ACA vs. MCA territories); in the internal capsule, they converge into a small bundle.","w":["","الـinternal capsule بيحمل ألياف حركية (posterior limb) وحسية (thalamocortical)؛ القول إنه حسي بس غلط، والضعف هنا حركي.","جلطات MCA بتصيب الوجه والذراع بشكل أساسي، فالجملة غلط.","الـinternal capsule فوق تقاطع الأهرام (pyramidal decussation) اللي في caudal medulla، فالجملة غلط."],"cs":{"label":"كيس ١","title":"64-year-old female · acute ischemic stroke","scenario":"Patient: 64-year-old female\nChief Complaint: Sudden-onset weakness of the left arm, left leg, and left lower face that began 2 hours ago.\n\nHistory:\nHer husband noticed her left arm drop while she was holding a mug and her speech became slightly slurred. She has a history of atrial fibrillation (not taking anticoagulation) and hypertension. No head trauma, seizure, or fever.\n\nPhysical Examination:\n  Vitals: BP 178/96 mmHg, HR 94 bpm (irregularly irregular), RR 16/min, SpO2 98%.\n  Motor: Left-sided spastic hemiplegia (face, arm, and leg equally affected; strength 1/5 on the left, 5/5 on the right).\n  Reflexes: Increased deep tendon reflexes on the left (3+) with a positive left Babinski sign.\n  Cranial Nerves: Left lower facial droop sparing the forehead (able to wrinkle both sides of the forehead equally). Extraocular movements intact.\n  Sensory: Mildly decreased pinprick and touch on the left side.\n  Speech: Mild dysarthria; comprehension and repetition are intact."}},{"id":"c1q7","sec":"Case 1 · Stroke · internal capsule","q":"Which finding would shift the localization from the right internal capsule to the right brainstem (pons)?","o":["Left Babinski sign","Equal left arm and leg weakness","Right-sided (ipsilateral) cranial nerve palsy alongside left hemiplegia","History of hypertension"],"a":2,"why":"العلامات المتصالبة (crossed/alternating)، يعني شلل عصب قحفي في نفس جهة الإصابة مع شلل نصفي في الجهة المقابلة، هي علامة الـbrainstem. فلو ظهر شلل عصب قحفي (مثل CN VII من نوع LMN أو شلل في حركة العين) مع الشلل النصفي، المكان بيتحول من الـinternal capsule للـpons.","orig":"Crossed (alternating) deficits—ipsilateral cranial nerve palsy + contralateral hemiplegia—are the hallmark of brainstem localization.","w":["Babinski علامة UMN بس، ومش بتفرّق بين القشرة والـcapsule والـpons.","الضعف المتساوي في الذراع والرجل بيحصل في الـinternal capsule كمان، فمش بيفرّق.","","ارتفاع الضغط عامل خطر (risk factor) ومش علامة تموضع (localizing sign)."],"cs":{"label":"كيس ١","title":"64-year-old female · acute ischemic stroke","scenario":"Patient: 64-year-old female\nChief Complaint: Sudden-onset weakness of the left arm, left leg, and left lower face that began 2 hours ago.\n\nHistory:\nHer husband noticed her left arm drop while she was holding a mug and her speech became slightly slurred. She has a history of atrial fibrillation (not taking anticoagulation) and hypertension. No head trauma, seizure, or fever.\n\nPhysical Examination:\n  Vitals: BP 178/96 mmHg, HR 94 bpm (irregularly irregular), RR 16/min, SpO2 98%.\n  Motor: Left-sided spastic hemiplegia (face, arm, and leg equally affected; strength 1/5 on the left, 5/5 on the right).\n  Reflexes: Increased deep tendon reflexes on the left (3+) with a positive left Babinski sign.\n  Cranial Nerves: Left lower facial droop sparing the forehead (able to wrinkle both sides of the forehead equally). Extraocular movements intact.\n  Sensory: Mildly decreased pinprick and touch on the left side.\n  Speech: Mild dysarthria; comprehension and repetition are intact."}},{"id":"c1q10","sec":"Case 1 · Stroke · internal capsule","q":"In the acute phase (first 2 hours) of a severe stroke, how do muscle tone and reflexes sometimes transiently present before spasticity sets in?","o":["Immediately rigid (cogwheel)","Flaccid tone and decreased reflexes (\"cerebral shock\")","Normal 5/5 strength with clonus","Fasciculations limited to the face"],"a":1,"why":"إصابة UMN الحادة بتبدأ أحيانًا بارتخاء (flaccid) ونقص في المنعكسات لفترة مؤقتة (تُسمى cerebral shock) وبعدها يظهر الـspasticity والـhyperreflexia. عشان كده الغياب المؤقت للمنعكسات مش معناه إن الإصابة LMN.","orig":"Acute UMN lesions can initially cause flaccid weakness and diminished reflexes before spasticity and hyperreflexia emerge.","w":["الـcogwheel rigidity علامة خارج هرمية (parkinsonism)، مش مرحلة من إصابة UMN الحادة.","","قوة 5/5 مع clonus تناقض نفسها؛ الكيس بيقول قوة 1/5 على الشمال.","الـfasciculations علامة LMN، ومالهاش علاقة بمرحلة الـcerebral shock في إصابة UMN."],"cs":{"label":"كيس ١","title":"64-year-old female · acute ischemic stroke","scenario":"Patient: 64-year-old female\nChief Complaint: Sudden-onset weakness of the left arm, left leg, and left lower face that began 2 hours ago.\n\nHistory:\nHer husband noticed her left arm drop while she was holding a mug and her speech became slightly slurred. She has a history of atrial fibrillation (not taking anticoagulation) and hypertension. No head trauma, seizure, or fever.\n\nPhysical Examination:\n  Vitals: BP 178/96 mmHg, HR 94 bpm (irregularly irregular), RR 16/min, SpO2 98%.\n  Motor: Left-sided spastic hemiplegia (face, arm, and leg equally affected; strength 1/5 on the left, 5/5 on the right).\n  Reflexes: Increased deep tendon reflexes on the left (3+) with a positive left Babinski sign.\n  Cranial Nerves: Left lower facial droop sparing the forehead (able to wrinkle both sides of the forehead equally). Extraocular movements intact.\n  Sensory: Mildly decreased pinprick and touch on the left side.\n  Speech: Mild dysarthria; comprehension and repetition are intact."}},{"id":"c3q1","sec":"Case 3 · Brainstem localization","q":"Which anatomical pattern best describes this patient's presentation?","o":["Supranuclear localization","Alternating (crossed) brainstem syndrome","Pure spinal cord hemisection","Cerebellar hemispheric lesion"],"a":1,"why":"شلل عصب قحفي في نفس جهة الإصابة + شلل في المسارات الطويلة (long tracts) في الجهة المقابلة = علامة الـcrossed/alternating brainstem lesion. المريض عنده شلل وجهي شمال (LMN) وشلل نصفي يمين، فالنمط متصالب.","orig":"Ipsilateral cranial nerve deficit + contralateral long-tract motor deficit is the hallmark of a crossed/alternating brainstem lesion.","w":["إصابة فوق النواة (supranuclear) بتدي شلل وجهي والجبهة سليمة، ومفيش شلل عصب قحفي، ومكانها القشرة أو الـcapsule.","","نصف إصابة النخاع (hemisection) = Brown-Séquard: ضعف حركي في ناحية وفقد حس الألم والحرارة في الناحية المقابلة، ومفيش أي عصب قحفي.","إصابة نصف الكرة المخيخية بتدي عدم اتزان (ataxia) في نفس الجهة، مش شلل نصفي."],"cs":{"label":"كيس ٣","title":"Ipsilateral facial palsy + contralateral hemiplegia (brainstem localization)","scenario":"A 61-year-old man with poorly controlled hypertension presents to the emergency department with sudden-onset weakness of the right side of his body and drooping of the left side of his face. On examination, he has a left-sided lower motor neuron facial palsy (inability to wrinkle the left forehead, close the left eye tightly, or smile on the left) along with right-sided spastic hemiplegia and a Babinski sign on the right. Extraocular movements are intact, and sensation over the face is preserved."}},{"id":"c3q5","sec":"Case 3 · Brainstem localization","q":"Why is the left facial palsy classified as a lower motor neuron (LMN) rather than an upper motor neuron (UMN) lesion?","o":["Only the lower face is affected","It involves both the forehead and lower face on the ipsilateral side","It spares the corneal reflex bilaterally","It resolves spontaneously with eye closure"],"a":1,"why":"التعصيب القشري للـfrontalis مزدوج الجانب، فإصابة UMN بتسيب الجبهة؛ أما إصابة LMN فبتشل نص الوجه كله في نفس الجهة (جبهة + وجه سفلي).","orig":"Bilateral cortical input to the frontalis means UMN lesions spare the forehead; LMN lesions paralyze the entire hemiface.","w":["إصابة الوجه السفلي بس هي نمط UMN، مش LMN.","","سليمة أو غياب منعكس القرنية مش هو المعيار اللي بيفرّق بين UMN وLMN.","الشلل الوجهي مش بيروح بمجرد إغلاق العين؛ الجملة مش صحيحة فسيولوجيًا."],"cs":{"label":"كيس ٣","title":"Ipsilateral facial palsy + contralateral hemiplegia (brainstem localization)","scenario":"A 61-year-old man with poorly controlled hypertension presents to the emergency department with sudden-onset weakness of the right side of his body and drooping of the left side of his face. On examination, he has a left-sided lower motor neuron facial palsy (inability to wrinkle the left forehead, close the left eye tightly, or smile on the left) along with right-sided spastic hemiplegia and a Babinski sign on the right. Extraocular movements are intact, and sensation over the face is preserved."}},{"id":"c3q6","sec":"Case 3 · Brainstem localization","q":"Which classic eponyms are most closely associated with ipsilateral LMN CN VII palsy plus contralateral hemiplegia?","o":["Wallenberg syndrome","Weber syndrome","Millard-Gubler syndrome","Dejerine syndrome"],"a":2,"why":"Millard–Gubler هو المتلازمة اللي بتجمع شلل CN VII في نفس الجهة مع شلل نصفي في الجهة المقابلة. أما Weber فبيكون مع CN III، وWallenberg في الـlateral medulla.","orig":"Millard–Gubler classically pairs ipsilateral CN VII palsy with contralateral hemiplegia (Weber involves CN III; Wallenberg is lateral medullary).","w":["Wallenberg = lateral medullary syndrome (PICA): عسر بلع، Horner، واضطراب حس الألم والحرارة متصالب.","Weber = إصابة CN III في نفس الجهة + شلل نصفي مقابل (midbrain).","","Dejerine = medial medullary syndrome: شلل لسان (CN XII) في نفس الجهة + شلل نصفي مقابل."],"cs":{"label":"كيس ٣","title":"Ipsilateral facial palsy + contralateral hemiplegia (brainstem localization)","scenario":"A 61-year-old man with poorly controlled hypertension presents to the emergency department with sudden-onset weakness of the right side of his body and drooping of the left side of his face. On examination, he has a left-sided lower motor neuron facial palsy (inability to wrinkle the left forehead, close the left eye tightly, or smile on the left) along with right-sided spastic hemiplegia and a Babinski sign on the right. Extraocular movements are intact, and sensation over the face is preserved."}},{"id":"c3q10","sec":"Case 3 · Brainstem localization","q":"If the same patient instead had right-sided facial drooping that spared the forehead alongside right-sided hemiplegia, where would the lesion be?","o":["Right pontine tegmentum","Left cerebral hemisphere (above the facial nucleus)","Left cerebellar peduncle","Cervicomedullary junction"],"a":1,"why":"شلل وجهي والجبهة سليمة في نفس جهة الشلل النصفي معناه إصابة فوق النواة (supranuclear) في النصف الكروي أو الـcapsule في الجهة المقابلة للشلل.","orig":"Forehead-sparing facial weakness on the same side as hemiplegia points to a supranuclear (hemispheric/capsular) lesion contralateral to the deficit.","w":["إصابة الـtegmentum اليمين بتدي شلل وجهي LMN يمين (الجبهة متأثرة) + شلل نصفي شمال، مش الاتنين يمين.","","إصابة السويقة المخيخية بتدي ataxia، مش شلل نصفي.","إصابة الوصل بين النخاع والـmedulla بتدي شلل رباعي ومشاكل في الأعصاب السفلية."],"cs":{"label":"كيس ٣","title":"Ipsilateral facial palsy + contralateral hemiplegia (brainstem localization)","scenario":"A 61-year-old man with poorly controlled hypertension presents to the emergency department with sudden-onset weakness of the right side of his body and drooping of the left side of his face. On examination, he has a left-sided lower motor neuron facial palsy (inability to wrinkle the left forehead, close the left eye tightly, or smile on the left) along with right-sided spastic hemiplegia and a Babinski sign on the right. Extraocular movements are intact, and sensation over the face is preserved."}},{"id":"c5q1","sec":"Case 5 · Thoracic myelopathy","q":"Which localization best explains bilateral leg weakness, a T6 sensory level, and urinary retention with normal arms?","o":["Right cerebral hemisphere","Thoracic spinal cord (around T6)","Cauda equina","Bilateral sciatic nerves"],"a":1,"why":"الشلل التشنجي الثنائي في الرجلين + مستوى حسي عند T6 + احتباس بولي مع أطراف علوية سليمة = إصابة النخاع الصدري حول T6.","orig":"Thoracic myelopathy produces bilateral leg UMN deficits, a truncal sensory level, and sphincter dysfunction while sparing the arms.","w":["النصف الكروي اليمين بيدي شلل نصفي شمال مع علامات قشرية، ومفيش مستوى حسي على الجذع.","","الـcauda equina بيدي نمط LMN: نقص أو غياب منعكسات وألم جذري وsaddle anesthesia، ومفيش مستوى T6.","إصابة العصب الوركي الثنائي إصابة طرفية، من غير علامات UMN ولا احتباس بولي."],"cs":{"label":"كيس ٥","title":"34-year-old female · thoracic myelopathy","scenario":"Patient: 34-year-old female\nChief Complaint: Subacute weakness and numbness of both legs over 3 days, followed by urinary retention.\n\nHistory:\nTwo weeks after a mild viral upper respiratory illness, she developed tingling in both feet that ascended to her waist. She can no longer stand unaided and reports a tight \"band-like\" feeling around her mid-torso. No history of head trauma or stroke.\n\nPhysical Examination:\n  Motor: Bilateral lower-extremity spastic paraplegia (strength 2/5), hyperreflexia (3+ patellar and Achilles reflexes), sustained ankle clonus, and bilateral Babinski signs. Upper-extremity strength and reflexes are normal (5/5).\n  Sensory: Decreased pinprick and temperature sensation below a T6 sensory level; impaired vibration and proprioception in both toes.\n  Autonomic: Distended bladder; decreased anal sphincter tone.\n  Cranial nerves: Intact."}},{"id":"c5q2","sec":"Case 5 · Thoracic myelopathy","q":"Which finding most strongly separates a spinal cord lesion from Guillain–Barré syndrome (acute ascending polyneuropathy)?","o":["Progressive leg weakness","Recent viral prodrome","Hyperreflexia and Babinski signs","Tingling in the feet"],"a":2,"why":"GBS بيدي نقص أو غياب في المنعكسات (areflexia/hyporeflexia)؛ وجود hyperreflexia وBabinski معناه إصابة UMN/نخاع.","orig":"Guillain–Barré causes areflexia/hyporeflexia; hyperreflexia and Babinski signs indicate UMN/cord involvement.","w":["الضعف التصاعدي في الرجلين بيحصل في الحالتين، فمش بيفرّق.","الـprodrome الفيروسي بيحصل في GBS كمان، وهو موجود في الكيس أصلًا.","","التنميل في القدمين بيحصل في GBS كذلك."],"cs":{"label":"كيس ٥","title":"34-year-old female · thoracic myelopathy","scenario":"Patient: 34-year-old female\nChief Complaint: Subacute weakness and numbness of both legs over 3 days, followed by urinary retention.\n\nHistory:\nTwo weeks after a mild viral upper respiratory illness, she developed tingling in both feet that ascended to her waist. She can no longer stand unaided and reports a tight \"band-like\" feeling around her mid-torso. No history of head trauma or stroke.\n\nPhysical Examination:\n  Motor: Bilateral lower-extremity spastic paraplegia (strength 2/5), hyperreflexia (3+ patellar and Achilles reflexes), sustained ankle clonus, and bilateral Babinski signs. Upper-extremity strength and reflexes are normal (5/5).\n  Sensory: Decreased pinprick and temperature sensation below a T6 sensory level; impaired vibration and proprioception in both toes.\n  Autonomic: Distended bladder; decreased anal sphincter tone.\n  Cranial nerves: Intact."}},{"id":"c5q4","sec":"Case 5 · Thoracic myelopathy","q":"Which tract is responsible for the decreased pinprick and temperature sensation below T6?","o":["Lateral corticospinal tract","Spinothalamic tract","Dorsal columns (fasciculus gracilis/cuneatus)","Medial longitudinal fasciculus"],"a":1,"why":"الـspinothalamic هو المسار اللي بينقل الألم والحرارة، وإصابته بتدي فقد الإحساس تحت مستوى الإصابة في الجهة المقابلة.","orig":"Spinothalamic tracts carry pain and temperature.","w":["الـcorticospinal مسار حركي.","","الـdorsal columns بتنقل الاهتزاز والإحساس العميق بالوضع (proprioception).","الـMLF مسؤول عن توافق حركة العين."],"cs":{"label":"كيس ٥","title":"34-year-old female · thoracic myelopathy","scenario":"Patient: 34-year-old female\nChief Complaint: Subacute weakness and numbness of both legs over 3 days, followed by urinary retention.\n\nHistory:\nTwo weeks after a mild viral upper respiratory illness, she developed tingling in both feet that ascended to her waist. She can no longer stand unaided and reports a tight \"band-like\" feeling around her mid-torso. No history of head trauma or stroke.\n\nPhysical Examination:\n  Motor: Bilateral lower-extremity spastic paraplegia (strength 2/5), hyperreflexia (3+ patellar and Achilles reflexes), sustained ankle clonus, and bilateral Babinski signs. Upper-extremity strength and reflexes are normal (5/5).\n  Sensory: Decreased pinprick and temperature sensation below a T6 sensory level; impaired vibration and proprioception in both toes.\n  Autonomic: Distended bladder; decreased anal sphincter tone.\n  Cranial nerves: Intact."}},{"id":"c5q7","sec":"Case 5 · Thoracic myelopathy","q":"If the lesion were purely in the cauda equina instead of the thoracic cord, which finding would be expected?","o":["Hyperreflexia and clonus","T6 sensory level with normal arms","Hyporeflexia/areflexia with asymmetric root pain","Bilateral horizontal nystagmus"],"a":2,"why":"الـcauda equina بتصيب الجذور القطنية العجزية، فبتدي نمط LMN: نقص أو غياب المنعكسات وألم جذري غير متناظر وsaddle anesthesia.","orig":"Cauda equina affects lumbosacral nerve roots (LMN pattern: hyporeflexia, radicular pain, saddle anesthesia).","w":["الـhyperreflexia والـclonus علامات UMN (إصابة نخاع)، عكس نمط الـcauda equina.","مستوى T6 مع أطراف سليمة ده وصف إصابة النخاع الصدري نفسها.","","الـnystagmus علامة في جذع المخ أو المخيخ."],"cs":{"label":"كيس ٥","title":"34-year-old female · thoracic myelopathy","scenario":"Patient: 34-year-old female\nChief Complaint: Subacute weakness and numbness of both legs over 3 days, followed by urinary retention.\n\nHistory:\nTwo weeks after a mild viral upper respiratory illness, she developed tingling in both feet that ascended to her waist. She can no longer stand unaided and reports a tight \"band-like\" feeling around her mid-torso. No history of head trauma or stroke.\n\nPhysical Examination:\n  Motor: Bilateral lower-extremity spastic paraplegia (strength 2/5), hyperreflexia (3+ patellar and Achilles reflexes), sustained ankle clonus, and bilateral Babinski signs. Upper-extremity strength and reflexes are normal (5/5).\n  Sensory: Decreased pinprick and temperature sensation below a T6 sensory level; impaired vibration and proprioception in both toes.\n  Autonomic: Distended bladder; decreased anal sphincter tone.\n  Cranial nerves: Intact."}},{"id":"c5q10","sec":"Case 5 · Thoracic myelopathy","q":"In the acute \"spinal shock\" phase immediately after a severe cord injury, how do reflexes typically behave before spasticity develops?","o":["Immediately hyperactive (4+)","Temporarily absent/hyporeflexic (LMN-like)","Restricted to facial muscles","Unchanged from baseline"],"a":1,"why":"الـspinal shock بيثبط المنعكسات تحت مستوى الإصابة مؤقتًا (نمط شبه LMN) قبل ما الـhyperreflexia والـspasticity يظهروا بعد أيام أو أسابيع.","orig":"Spinal shock transiently suppresses reflexes below the lesion before UMN hyperreflexia emerges.","w":["فرط نشاط المنعكسات الفوري مش هو اللي بيحصل في الـspinal shock.","","حصر المنعكسات في عضلات الوجه ملوش معنى هنا.","المنعكسات بتتغير فعليًا في الـspinal shock، مش بتفضل زي ما هي."],"cs":{"label":"كيس ٥","title":"34-year-old female · thoracic myelopathy","scenario":"Patient: 34-year-old female\nChief Complaint: Subacute weakness and numbness of both legs over 3 days, followed by urinary retention.\n\nHistory:\nTwo weeks after a mild viral upper respiratory illness, she developed tingling in both feet that ascended to her waist. She can no longer stand unaided and reports a tight \"band-like\" feeling around her mid-torso. No history of head trauma or stroke.\n\nPhysical Examination:\n  Motor: Bilateral lower-extremity spastic paraplegia (strength 2/5), hyperreflexia (3+ patellar and Achilles reflexes), sustained ankle clonus, and bilateral Babinski signs. Upper-extremity strength and reflexes are normal (5/5).\n  Sensory: Decreased pinprick and temperature sensation below a T6 sensory level; impaired vibration and proprioception in both toes.\n  Autonomic: Distended bladder; decreased anal sphincter tone.\n  Cranial nerves: Intact."}},{"id":"c7q4","sec":"Case 7 · Cerebellar ataxia","q":"The patient's speech is slow, jerky, and has uneven emphasis on syllables. This classic finding is known as:","o":["Scanning speech","Broca's aphasia","Wernicke's aphasia","Expressive dysphasia"],"a":0,"why":"الكلام البطيء المتقطع بتأكيد غير متساوٍ على المقاطع اسمه scanning speech، وهو كلام مخيخي (cerebellar dysarthria).","orig":"Speech: Slow, jerky, with uneven syllable emphasis (scanning speech).","w":["","أفازيا بروكا اضطراب لغة: كلام غير طليق بمجهود مع سلامة الفهم، مش اضطراب نطق مخيخي.","أفازيا فيرنيكه كلام طليق لكنه غير مفهوم مع اضطراب فهم.","الـexpressive dysphasia اضطراب لغة (أفازيا)، مش اضطراب نطق."],"cs":{"label":"كيس ٧","title":"52-year-old male · cerebellar ataxia","scenario":"Patient: 52-year-old male\nChief Complaint: Progressive unsteadiness and clumsiness over the past 6 months.\n\nHistory:\nThe patient reports that his family noticed he has been walking as if he were intoxicated, despite not drinking alcohol. He frequently bumps into doorframes, struggles to button his shirt, and occasionally spills coffee when lifting the cup to his mouth. He also mentions slight slurring of his speech when speaking quickly.\n\nPhysical Examination:\n  Gait: Wide-based, staggering gait; unable to perform tandem (heel-to-toe) walking.\n  Coordination:\n    Finger-to-nose test: Overshoots the target (dysmetria) with a coarse tremor that worsens as his finger nears his nose (intention tremor).\n    Rapid alternating movements: Slow and irregular (dysdiadochokinesia).\n    Heel-to-shin test: Difficulty sliding his heel smoothly down the opposite shin.\n  Speech: Slow, jerky, with uneven syllable emphasis (scanning speech).\n  Eyes: Horizontal nystagmus on lateral gaze.\n  Motor/Sensory: Normal muscle strength (5/5) and intact sensation throughout; no sensory loss."}},{"id":"c7q6","sec":"Case 7 · Cerebellar ataxia","q":"Which examination finding helps distinguish this patient's cerebellar ataxia from sensory ataxia?","o":["Wide-based gait","Intact sensation throughout","Difficulty with tandem walking","Slurred speech"],"a":1,"why":"سلامة الإحساس تمامًا مع وجود ataxia معناها إن المشكلة في المخيخ مش في مسارات الحس العميق. الـsensory ataxia بتدي اضطراب في الإحساس بالاهتزاز والوضع وبتزيد بشدة مع قفل العينين (Romberg موجب).","orig":"Motor/Sensory: Normal muscle strength (5/5) and intact sensation throughout; no sensory loss.","w":["المشي بقاعدة عريضة موجود في النوعين، فمش بيفرّق.","","صعوبة مشي الـtandem موجودة في النوعين كذلك.","تلعثم الكلام مخيخي؛ الـsensory ataxia عادة من غير dysarthria."],"cs":{"label":"كيس ٧","title":"52-year-old male · cerebellar ataxia","scenario":"Patient: 52-year-old male\nChief Complaint: Progressive unsteadiness and clumsiness over the past 6 months.\n\nHistory:\nThe patient reports that his family noticed he has been walking as if he were intoxicated, despite not drinking alcohol. He frequently bumps into doorframes, struggles to button his shirt, and occasionally spills coffee when lifting the cup to his mouth. He also mentions slight slurring of his speech when speaking quickly.\n\nPhysical Examination:\n  Gait: Wide-based, staggering gait; unable to perform tandem (heel-to-toe) walking.\n  Coordination:\n    Finger-to-nose test: Overshoots the target (dysmetria) with a coarse tremor that worsens as his finger nears his nose (intention tremor).\n    Rapid alternating movements: Slow and irregular (dysdiadochokinesia).\n    Heel-to-shin test: Difficulty sliding his heel smoothly down the opposite shin.\n  Speech: Slow, jerky, with uneven syllable emphasis (scanning speech).\n  Eyes: Horizontal nystagmus on lateral gaze.\n  Motor/Sensory: Normal muscle strength (5/5) and intact sensation throughout; no sensory loss."}}];
+const app = document.getElementById("app");
+let st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s && s.ans){ st = {ans:s.ans, started:s.started||Date.now(), finished:!!s.finished, totalMs:s.totalMs||0}; }
+}catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(ms){ let t=Math.max(0,Math.floor(ms/1000)); const h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; const p=x=>(x<10?"0":"")+x; return h>0?h+":"+p(m)+":"+p(s):p(m)+":"+p(s); }
+function elapsed(){ return st.finished ? st.totalMs : (Date.now()-st.started); }
+function answered(){ let n=0; QS.forEach(q=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null) n++; }); return n; }
+function correctCount(){ let n=0; QS.forEach(q=>{ if(st.ans[q.id]===q.a) n++; }); return n; }
+
+let order = [];
+function newOrder(){
+  order = QS.slice();
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+}
+
+function cardFor(q, idx){
+  const sec = document.createElement("section");
+  sec.className = "card q"; sec.id = "q"+q.id;
+  let h = "";
+  h += '<div class="qhead"><span class="badge">سؤال '+(idx+1)+'</span><span class="badge gray" dir="ltr">'+esc(q.sec)+'</span></div>';
+  if(q.cs){
+    h += '<details class="casebox"><summary>سياق الحالة · '+esc(q.cs.label)+' · <span dir="ltr">'+esc(q.cs.title)+'</span></summary><div class="cstxt">'+esc(q.cs.scenario)+'</div></details>';
+  }
+  h += '<div class="qtext en">'+esc(q.q)+'</div>';
+  q.o.forEach((o,i)=>{
+    h += '<button class="opt" data-opt="'+i+'" type="button"><span class="letter">'+LETTERS[i]+'</span><span class="txt">'+esc(o)+'</span><span class="mark"></span></button>';
+  });
+  h += '<div class="fb"></div>';
+  sec.innerHTML = h;
+  sec.querySelectorAll("[data-opt]").forEach(b=>{
+    b.addEventListener("click", ()=>{ const i = parseInt(b.getAttribute("data-opt"),10); st.ans[q.id] = i; save(); paint(q); refresh(); });
+  });
+  return sec;
+}
+
+function feedback(q, chosen){
+  const ok = (chosen === q.a);
+  let h = '<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ إجابة صحيحة":"✕ إجابة غلط")+'<span class="pill">الإجابة الصح: '+LETTERS[q.a]+'</span></div>';
+  h += '<div class="block why"><h4>ليه دي الإجابة الصح <span class="tag src">من الملف</span></h4><div class="body">'+esc(q.why)+'</div>';
+  if(q.orig) h += '<details class="orig"><summary>النص الأصلي من الملف</summary><p>'+esc(q.orig)+'</p></details>';
+  h += '</div>';
+  h += '<div class="block"><h4>ليه باقي الاختيارات غلط <span class="tag add">إضافة</span></h4><ul class="wronglist">';
+  q.o.forEach((o,i)=>{
+    if(i===q.a) return;
+    h += '<li><span class="l">'+LETTERS[i]+'</span><div class="t"><b class="en-b" dir="ltr">'+esc(o)+'</b><span class="why">'+esc(q.w[i]||"")+'</span></div></li>';
+  });
+  h += '</ul></div>';
+  return h;
+}
+
+function paint(q){
+  const sec = document.getElementById("q"+q.id);
+  if(!sec) return;
+  const chosen = st.ans[q.id];
+  const has = (chosen!==undefined && chosen!==null);
+  sec.querySelectorAll(".opt").forEach((b,i)=>{
+    b.classList.remove("correct","wrong","picked");
+    const mk = b.querySelector(".mark");
+    mk.textContent = "";
+    if(has){
+      if(i===q.a){ b.classList.add("correct"); mk.textContent="✓"; mk.style.color="#1a7a52"; }
+      else if(i===chosen){ b.classList.add("wrong"); mk.textContent="✕"; mk.style.color="#ad382c"; }
+    }
+  });
+  sec.querySelector(".fb").innerHTML = has ? feedback(q, chosen) : "";
+}
+
+function render(){
+  app.innerHTML = "";
+  order.forEach((q,i)=> app.appendChild(cardFor(q,i)));
+  const res = document.createElement("section");
+  res.className = "card result"; res.id = "result";
+  app.appendChild(res);
+  order.forEach(paint);
+  refresh();
+}
+
+function refresh(){
+  const n = answered(), c = correctCount();
+  document.getElementById("cnt").textContent = n+" من "+QS.length;
+  document.getElementById("score").textContent = c+" صح";
+  document.getElementById("sidecount").textContent = n+"/"+QS.length;
+  document.getElementById("sidescore").textContent = c;
+  document.getElementById("prog").style.width = (n/QS.length*100).toFixed(1)+"%";
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+  order.forEach((q,i)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.textContent=(i+1); b.setAttribute("data-jump",q.id);
+    b.addEventListener("click",()=>{ const el=document.getElementById("q"+q.id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+    const a = st.ans[q.id];
+    if(a!==undefined && a!==null) b.className = (a===q.a ? "right" : "miss");
+    g.appendChild(b);
+  });
+  renderResult();
+}
+
+function renderResult(){
+  const res = document.getElementById("result");
+  if(!res) return;
+  const n = answered(), c = correctCount(), total = QS.length;
+  const pct = Math.round(c/total*100);
+  let lvl = "ذاكر تاني", cls = "lvl-c";
+  if(pct>=85){ lvl="ممتاز"; cls="lvl-a"; } else if(pct>=70){ lvl="جيد"; cls="lvl-b"; } else if(pct>=50){ lvl="مقبول، محتاج مراجعة"; cls="lvl-b"; }
+  let h = '<h3>النتيجة</h3>';
+  h += '<div class="score"><b>'+c+'</b><span>من '+total+'</span><span style="font-weight:800;color:var(--muted)">('+pct+'%)</span></div>';
+  h += '<div class="level '+cls+'">'+lvl+'</div>';
+  h += '<p class="hint" style="text-align:center;margin-top:12px">جاوبت على '+n+' سؤال'+(n<total?'، فاضل '+(total-n)+' من غير إجابة':'، كمّلت كل الأسئلة')+' · الوقت '+fmt(elapsed())+'</p>';
+  const wrong = [];
+  order.forEach((q,i)=>{ const a=st.ans[q.id]; if(a!==undefined && a!==null && a!==q.a) wrong.push({q:q,i:i}); });
+  if(wrong.length){
+    h += '<div class="block" style="margin-top:14px"><h4>الأسئلة اللي غلطت فيها ('+wrong.length+')</h4><div class="wrongjump">';
+    wrong.forEach(w=>{ h += '<button type="button" data-jump="'+w.q.id+'">سؤال '+(w.i+1)+'</button>'; });
+    h += '</div></div>';
+  } else if(n>0){
+    h += '<div class="block" style="margin-top:14px"><h4>مفيش ولا غلطة لحد الآن</h4></div>';
+  }
+  h += '<div class="nav"><button class="btn primary" id="restart" type="button">إعادة الاختبار من الأول</button><button class="btn ghost" id="top" type="button">رجوع لأول سؤال</button></div>';
+  res.innerHTML = h;
+  res.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{ const el=document.getElementById("q"+b.getAttribute("data-jump")); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }));
+  document.getElementById("restart").addEventListener("click", reset);
+  document.getElementById("top").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+}
+
+function reset(){
+  st = {ans:{}, started:Date.now(), finished:false, totalMs:0};
+  save(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("resetbtn").addEventListener("click", ()=>{
+  if(confirm("تحب تمسح كل الإجابات وتبدأ من الأول؟")) reset();
+});
+document.getElementById("resbtn").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("fab").addEventListener("click", ()=>document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("shufbtn").addEventListener("click", ()=>{
+  newOrder(); render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+newOrder();
+render();
+setInterval(()=>{ document.getElementById("clock").textContent = fmt(elapsed()); }, 1000);
+
+</script>
+</body>
+</html>
